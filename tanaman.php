@@ -1,3 +1,46 @@
+<?php
+require_once "koneksi.php";
+
+$pesan = "";
+
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["simpan_tanaman"])) {
+    $id_jenis      = (int)($_POST["id_jenis"] ?? 0);
+    $nama_tanaman  = trim($_POST["nama_tanaman"] ?? "");
+    $lokasi        = trim($_POST["lokasi"] ?? "");
+    $tanggal_mulai = $_POST["tanggal_mulai"] ?? "";
+    $kondisi       = "Baik"; // default sesuai struktur tabel tanaman
+
+    if ($id_jenis > 0 && $nama_tanaman !== "" && $lokasi !== "" && $tanggal_mulai !== "") {
+        $stmt = mysqli_prepare(
+            $koneksi,
+            "INSERT INTO tanaman (id_jenis, nama_tanaman, tanggal_mulai, lokasi, kondisi)
+             VALUES (?, ?, ?, ?, ?)"
+        );
+        mysqli_stmt_bind_param($stmt, "issss", $id_jenis, $nama_tanaman, $tanggal_mulai, $lokasi, $kondisi);
+
+        if (mysqli_stmt_execute($stmt)) {
+            header("Location: tanaman.php?status=sukses");
+            exit;
+        } else {
+            $pesan = "Gagal menyimpan: " . mysqli_error($koneksi);
+        }
+    } else {
+        $pesan = "Pastikan Nama Tanaman, Jenis Tanaman, Lokasi, dan Tanggal Tanam sudah terisi.";
+    }
+}
+$sql = "SELECT
+            t.id_tanaman,
+            t.nama_tanaman,
+            t.tanggal_mulai,
+            t.lokasi,
+            t.kondisi,
+            jt.nama_jenis AS 'jenis_tanaman'
+        FROM tanaman t
+        JOIN jenis_tanaman jt ON t.id_jenis = jt.id_jenis
+        ORDER BY t.id_tanaman ASC";
+$hasil = mysqli_query($koneksi, $sql);
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -60,6 +103,7 @@
 </head>
 
 <body>
+    <!---header--->
     <nav class="navbar navbar-expand-lg navbar-light">
         <div class="container-fluid">
             <div class="logo">
@@ -94,6 +138,7 @@
             </div>
         </div>
     </nav>
+    <!---sidebar--->
     <div class="d-flex min-vh-100">
         <div class="sidebar p-3">
             <ul class="nav flex-column">
@@ -119,6 +164,7 @@
                 </li>
             </ul>
         </div>
+        <!---content--->
         <div class="content p-4 d-flex flex-column" style="flex: 1;">
             <div class="container pt-3">
                 <h1 style="font-size: 35px;"><b>Tanaman</b></h1>
@@ -137,6 +183,7 @@
                             </span>
                             <input type="text" class="form-control" placeholder="Cari Nama Tanaman">
                         </div>
+                        <!-- Filter Jenis Tanaman dan Lokasi -->
                         <div class="d-flex align-items-center gap-2">
                             <label class="mb-0 text-nowrap">Jenis Tanaman</label>
                             <select class="form-select mx-auto"
@@ -157,6 +204,7 @@
                                 <option value="3">Balkon</option>
                             </select>
                         </div>
+                        <!-- Tombol Filter tambah tanaman  -->
                         <div class="input-tanaman ms-auto" style="margin-top: -100px;">
                             <button type="button" class="btn btn-success ms-auto text-black" data-bs-toggle="modal"
                                 data-bs-target="#modalTambah"
@@ -165,6 +213,7 @@
                             </button>
                         </div>
                     </div>
+                    <!-- Tabel Daftar Tanaman -->
                     <div class="table mt-3">
                         <div class="table-responsive mt-3">
                             <table class="table table-striped table-bordered align-middle">
@@ -175,75 +224,32 @@
                                         <th scope="col">Nama Tanaman</th>
                                         <th scope="col">Tanggal Tanam</th>
                                         <th scope="col">Lokasi</th>
+                                        <th scope="col">Kondisi</th>
                                         <th scope="col">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody class="text-center">
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Bunga</td>
-                                        <td>Matahari</td>
-                                        <td>25/09/2026</td>
-                                        <td>Kebun Belakang</td>
-                                        <td class="text-center">
-                                            <a href="#" class="btn btn-sm btn-outline-secondary me-1" title="Edit"><i
-                                                    class="fa-solid fa-pencil"></i></a>
-                                            <a href="#" class="btn btn-sm btn-outline-danger" title="Hapus"><i
-                                                    class="fa-solid fa-trash"></i></a>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>2</td>
-                                        <td>Bunga</td>
-                                        <td>Anggrek</td>
-                                        <td>24/09/2026</td>
-                                        <td>Teras Depan</td>
-                                        <td class="text-center">
-                                            <a href="#" class="btn btn-sm btn-outline-secondary me-1" title="Edit"><i
-                                                    class="fa-solid fa-pencil"></i></a>
-                                            <a href="#" class="btn btn-sm btn-outline-danger" title="Hapus"><i
-                                                    class="fa-solid fa-trash"></i></a>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>3</td>
-                                        <td>Bunga</td>
-                                        <td>Mawar</td>
-                                        <td>15/08/2025</td>
-                                        <td>Teras Depan</td>
-                                        <td class="text-center">
-                                            <a href="#" class="btn btn-sm btn-outline-secondary me-1" title="Edit"><i
-                                                    class="fa-solid fa-pencil"></i></a>
-                                            <a href="#" class="btn btn-sm btn-outline-danger" title="Hapus"><i
-                                                    class="fa-solid fa-trash"></i></a>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>4</td>
-                                        <td>Sayuran</td>
-                                        <td>Cabai</td>
-                                        <td>15/08/2026</td>
-                                        <td>Kebun Belakang</td>
-                                        <td class="text-center">
-                                            <a href="#" class="btn btn-sm btn-outline-secondary me-1" title="Edit"><i
-                                                    class="fa-solid fa-pencil"></i></a>
-                                            <a href="#" class="btn btn-sm btn-outline-danger" title="Hapus"><i
-                                                    class="fa-solid fa-trash"></i></a>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>5</td>
-                                        <td>Buah-buah</td>
-                                        <td>Stawberry</td>
-                                        <td>13/08/2026</td>
-                                        <td>Balkon</td>
-                                        <td class="text-center">
-                                            <a href="#" class="btn btn-sm btn-outline-secondary me-1" title="Edit"><i
-                                                    class="fa-solid fa-pencil"></i></a>
-                                            <a href="#" class="btn btn-sm btn-outline-danger" title="Hapus"><i
-                                                    class="fa-solid fa-trash"></i></a>
-                                        </td>
-                                    </tr>
+                                    <?php
+                                    include "koneksi.php";
+                                    $no = 1;
+                                    while ($row = mysqli_fetch_assoc($hasil)): ?>
+                                        <tr>
+                                            <td><?php echo $no++; ?></td>
+                                            <td><?php echo $row['jenis_tanaman']; ?></td>
+                                            <td><?php echo $row['nama_tanaman']; ?></td>
+                                            <td><?php echo $row['tanggal_mulai']; ?></td>
+                                            <td><?php echo $row['lokasi']; ?></td>
+                                            <td><?php echo $row['kondisi']; ?></td>
+                                            <td class="text-center">
+                                                <a href="edit_tanaman.php?id=<?= (int)$row["id_tanaman"] ?>" class="btn btn-sm btn-outline-secondary me-1" title="Edit">
+                                                    <i class="fa-solid fa-pencil"></i>
+                                                </a>
+                                                <a href="hapus_tanaman.php?id=<?= (int)$row["id_tanaman"] ?>" class="btn btn-sm btn-outline-danger" title="Hapus" onclick="return confirm('Yakin ingin menghapus data ini?')">
+                                                    <i class="fa-solid fa-trash"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    <?php endwhile; ?>
                                 </tbody>
                             </table>
                         </div>
@@ -260,21 +266,22 @@
                 <!-- Header Modal -->
                 <div class="modal-header" style="background-color: #C8E6C9;">
                     <h5 class="modal-title fw-bold text-dark">Tambah Tanaman</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-toggle="modal" data-bs-target="#modalTambah" aria-label="Close"></button>
                 </div>
 
                 <!-- Isi Form Modal -->
                 <div class="modal-body p-4">
-                    <form>
+                    <form action="tambah_tanaman.php" method="POST">
                         <div class="mb-3">
                             <label class="form-label fw-bold">Nama Tanaman *</label>
-                            <input type="text" class="form-control" placeholder="Masukkan Nama Tanaman...">
+                            <input type="text" name="nama_tanaman" class="form-control" placeholder="Masukkan Nama Tanaman...">
                         </div>
 
                         <div class="mb-3">
                             <label class="form-label fw-bold">Jenis Tanaman *</label>
-                            <select class="form-select">
-                                <option selected>Bunga</option>
+                            <select class="form-select" name="id_jenis">
+                                <option value="" selected disabled>-- Pilih Jenis Tanaman --</option>
+                                <option value="1">Bunga</option>
                                 <option value="2">Buah</option>
                                 <option value="3">Sayuran</option>
                             </select>
@@ -282,34 +289,33 @@
 
                         <div class="mb-3">
                             <label class="form-label fw-bold">Lokasi *</label>
-                            <select class="form-select">
-                                <option selected>Teras Depan</option>
-                                <option value="2">Kebun Belakang</option>
-                                <option value="3">Balkon</option>
+                           <input type="text" name="lokasi" class="form-control" placeholder="Masukkan Lokasi Tanaman...">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Tanggal Mulai *</label>
+                            <input type="date" name="tanggal_mulai" class="form-control">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Kondisi *</label>
+                            <select class="form-select" name="kondisi">
+                                <option selected>Baru ditanam</option>
+                                <option value="2">Sehat</option>
+                                <option value="3">Sakit/hama</option>
+                                <option value="4">Layu</option>
                             </select>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">Tanggal Tanam *</label>
-                            <input type="date" class="form-control">
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">Catatan (opsional)</label>
-                            <textarea class="form-control" rows="3"
-                                placeholder="Masukkan catatan (opsional)..."></textarea>
                         </div>
 
                         <!-- Tombol Aksi Batal & Simpan -->
                         <div class="d-flex justify-content-end gap-2 mt-4">
-                            <button type="button" class="btn w-50 py-2 px-4" data-bs-dismiss="modal"
+                            <button type="button" class="btn btn-secondary w-50 py-2 px-4" name="batal"
                                 style="background-color: #f8c2c2; color: #000; border: none; border-radius: 8px;">Batal</button>
-                            <button type="submit" class="btn w-50 py-2 px-4"
+                            <button type="submit" class="btn btn-primary w-50 py-2 px-4" name="simpan_tanaman"
                                 style="background-color: #cbe0ff; color: #000; border: none; border-radius: 8px;">Simpan</button>
                         </div>
                     </form>
                 </div>
-
             </div>
         </div>
     </div>

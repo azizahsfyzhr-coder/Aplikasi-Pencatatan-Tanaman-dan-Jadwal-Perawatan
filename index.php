@@ -1,3 +1,45 @@
+<?php
+require_once "koneksi.php";
+
+$pesan = "";
+$tipe_pesan = "danger";
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $nama_lengkap = trim($_POST["nama_lengkap"] ?? "");
+    $username     = trim($_POST["username"] ?? "");
+    $password     = $_POST["password"] ?? "";
+
+    if ($nama_lengkap === "" || $username === "" || $password === "") {
+        $pesan = "Nama lengkap, username, dan password wajib diisi.";
+    } else {
+        // Cek apakah username sudah dipakai
+        $cek = mysqli_prepare($koneksi, "SELECT id_user FROM users WHERE username = ?");
+        mysqli_stmt_bind_param($cek, "s", $username);
+        mysqli_stmt_execute($cek);
+        mysqli_stmt_store_result($cek);
+
+        if (mysqli_stmt_num_rows($cek) > 0) {
+            $pesan = "Username sudah terdaftar, gunakan username lain.";
+        } else {
+            $password_hash = password_hash($password, PASSWORD_DEFAULT);
+            $stmt = mysqli_prepare(
+                $koneksi,
+                "INSERT INTO users (nama_lengkap, username, password) VALUES (?, ?, ?)"
+            );
+            mysqli_stmt_bind_param($stmt, "sss", $nama_lengkap, $username, $password_hash);
+
+            if (mysqli_stmt_execute($stmt)) {
+                $pesan = "Registrasi berhasil! Akun sudah tersimpan di database.";
+                $tipe_pesan = "success";
+            } else {
+                $pesan = "Gagal menyimpan akun: " . mysqli_error($koneksi);
+            }
+        }
+    }
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -11,6 +53,7 @@
 </head>
 
 <body>
+    <!---header--->
     <nav class="navbar">
         <div class="container ms-0 align-items-center">
             <a class="navbar-brand d-flex" href="#">
@@ -23,13 +66,14 @@
             </a>
         </div>
     </nav>
+    <!---form--->
     <div class="form-container">
         <div class="logo"></div>
         <img src="logo.png" alt="Logo">
         <h3>Aplikasi Pencatatan Tanaman dan Jadwal Perawatan</h3>
         <h1>Registrasi</h1>
         <p>Buat akun baru untuk mulai mengelola tanaman harian Anda</p>
-        <form id="registrationFrom">
+        <form id="registrationFrom" method="POST" action="">
             <div class="form-group">
                 <label for="name">Nama Lengkap</label>
                 <div class="input-box">
@@ -67,6 +111,7 @@
             </div>
         </form>
 
+        <!---syarat dan ketentuan--->
         <div class="terms-group">
             <div class="d-flex mb-3">
                 <input type="checkbox" id="terms" name="terms" required>
@@ -83,7 +128,7 @@
             <button type="submit" class="btn-daftar" id="registerButton">Daftar</button>
             <div class="d-flex align-items-center my-3">
                 <div class="flex-grow-1 border-bottom border-dark"></div>
-                <span class="px-3">Sudah punya akun? <a href="#" class="fw-bold text-dark">Login</a></span>
+                <span class="px-3">Sudah punya akun? <a href="login.html" class="fw-bold text-dark">Login</a></span>
                 <div class="flex-grow-1 border-bottom border-dark"></div>
             </div>
         </div>
