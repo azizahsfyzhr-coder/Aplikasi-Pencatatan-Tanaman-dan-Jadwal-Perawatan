@@ -1,4 +1,9 @@
 <?php
+session_start();
+if (isset($_SESSION['username'])) {
+    header("Location: login.php");
+    exit();
+}
 require_once "koneksi.php";
 
 $pesan = "";
@@ -30,6 +35,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["simpan_tanaman"])) {
 }
 $sql = "SELECT
             t.id_tanaman,
+    t.id_jenis,
             t.nama_tanaman,
             t.tanggal_mulai,
             t.lokasi,
@@ -121,7 +127,7 @@ $hasil = mysqli_query($koneksi, $sql);
                 <span class="input-group-text bg-white border-none">
                     <i class="fas fa-search text-secondary" style=" color: #888;"></i>
                 </span>
-                <input type="text" class="form-control" placeholder="Cari tanaman, Perawatan, atau Lainnya...">
+                <input id="searchTanaman" type="text" class="form-control" placeholder="Cari tanaman, Perawatan, atau Lainnya...">
             </div>
             <div class="d-flex align-items-center gap-3">
                 <div class="d-flex align-items-center">
@@ -143,10 +149,10 @@ $hasil = mysqli_query($koneksi, $sql);
         <div class="sidebar p-3">
             <ul class="nav flex-column">
                 <li class="nav-item">
-                    <a class="nav-link text-black" href="dashboard.html"><i class="fas fa-home me-2"></i>Dashboard</a>
+                    <a class="nav-link text-black" href="dashboard.php"><i class="fas fa-home me-2"></i>Dashboard</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-black active" href="tanaman.html"><i
+                    <a class="nav-link text-black active" href="tanaman.php"><i
                             class="fas fa-leaf me-2"></i>Tanaman</a>
                 </li>
                 <li class="nav-item">
@@ -154,7 +160,7 @@ $hasil = mysqli_query($koneksi, $sql);
                         Perawatan</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-black" href="riwayat.html"><i class="fas fa-chart-bar me-2"></i>Riwayat</a>
+                    <a class="nav-link text-black" href="riwayat.php"><i class="fas fa-chart-bar me-2"></i>Riwayat</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link text-black" href="laporan.html"><i class="fas fa-cog me-2"></i>Laporan</a>
@@ -230,22 +236,36 @@ $hasil = mysqli_query($koneksi, $sql);
                                 </thead>
                                 <tbody class="text-center">
                                     <?php
-                                    include "koneksi.php";
                                     $no = 1;
+                                    $labelKondisi = [
+                                        '2' => 'Sehat',
+                                        '3' => 'Sakit/hama',
+                                        '4' => 'Layu'
+                                    ];
                                     while ($row = mysqli_fetch_assoc($hasil)): ?>
                                         <tr>
                                             <td><?php echo $no++; ?></td>
-                                            <td><?php echo $row['jenis_tanaman']; ?></td>
+                                            <td><?php echo htmlspecialchars($row['jenis_tanaman']); ?></td>
                                             <td><?php echo $row['nama_tanaman']; ?></td>
                                             <td><?php echo $row['tanggal_mulai']; ?></td>
                                             <td><?php echo $row['lokasi']; ?></td>
-                                            <td><?php echo $row['kondisi']; ?></td>
-                                            <td class="text-center">
-                                                <a href="edit_tanaman.php?id=<?= (int)$row["id_tanaman"] ?>" class="btn btn-sm btn-outline-secondary me-1" title="Edit">
-                                                    <i class="fa-solid fa-pencil"></i>
-                                                </a>
-                                                <a href="hapus_tanaman.php?id=<?= (int)$row["id_tanaman"] ?>" class="btn btn-sm btn-outline-danger" title="Hapus" onclick="return confirm('Yakin ingin menghapus data ini?')">
-                                                    <i class="fa-solid fa-trash"></i>
+                                            <td><?php echo htmlspecialchars($labelKondisi[(string)$row['kondisi']] ?? $row['kondisi']); ?></td>
+                                            <td>
+                                                <button type="button" class="btn btn-success btn-sm me-1 edit-button"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#editDataModal"
+                                                    data-id="<?php echo $row['id_tanaman']; ?>"
+                                                    data-jenis="<?php echo $row['id_jenis']; ?>"
+                                                    data-nama="<?php echo $row['nama_tanaman']; ?>"
+                                                    data-tanggal="<?php echo $row['tanggal_mulai']; ?>"
+                                                    data-lokasi="<?php echo $row['lokasi']; ?>"
+                                                    data-kondisi="<?php echo $row['kondisi']; ?>">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <a href="hapus_tanaman.php?id_tanaman=<?php echo $row['id_tanaman']; ?>"
+                                                    class="btn btn-danger btn-sm"
+                                                    onclick="return confirm('Apakah Anda yakin ingin menghapus tanaman ini?')">
+                                                    <i class="fas fa-trash"></i>
                                                 </a>
                                             </td>
                                         </tr>
@@ -289,7 +309,7 @@ $hasil = mysqli_query($koneksi, $sql);
 
                         <div class="mb-3">
                             <label class="form-label fw-bold">Lokasi *</label>
-                           <input type="text" name="lokasi" class="form-control" placeholder="Masukkan Lokasi Tanaman...">
+                            <input type="text" name="lokasi" class="form-control" placeholder="Masukkan Lokasi Tanaman...">
                         </div>
 
                         <div class="mb-3">
@@ -319,7 +339,82 @@ $hasil = mysqli_query($koneksi, $sql);
             </div>
         </div>
     </div>
+    <!-- Modal Edit Data -->
+    <div class="modal fade" id="editDataModal" tabindex="-1" aria-labelledby="editDataLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header"  style=" background-color: #C8E6C9;">
+                    <h5 class="modal-title" id="editDataLabel">Edit Data Tanaman</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="ubah_tanaman.php" method="POST">
+                        <input type="hidden" id="edit-id" name="id">
+
+                        <div class="mb-3">
+                            <label for="edit-nama" class="form-label">Nama Tanaman</label>
+                            <input type="text" class="form-control" id="edit-nama" name="nama" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Jenis Tanaman</label>
+                            <select class="form-select" id="edit-id_jenis" name="id_jenis">
+                                <option value="" selected disabled>-- Pilih Jenis Tanaman --</option>
+                                <option value="1">Bunga</option>
+                                <option value="2">Buah</option>
+                                <option value="3">Sayuran</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Tanggal Mulai</label>
+                            <input type="date" name="tanggal_mulai" class="form-control" id="edit-tanggal_mulai" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="edit-lokasi" class="form-label">Lokasi</label>
+                            <input type="text" class="form-control" id="edit-lokasi" name="lokasi" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Kondisi *</label>
+                            <select class="form-select" id="edit-kondisi" name="kondisi">
+                                <option selected>Baru ditanam</option>
+                                <option value="2">Sehat</option>
+                                <option value="3">Sakit/hama</option>
+                                <option value="4">Layu</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const editButtons = document.querySelectorAll('.edit-button');
+            editButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    const jenis = this.getAttribute('data-jenis');
+                    const nama = this.getAttribute('data-nama');
+                    const tanggal = this.getAttribute('data-tanggal');
+                    const lokasi = this.getAttribute('data-lokasi');
+                    const kondisi = this.getAttribute('data-kondisi');
+
+                    document.getElementById('edit-id').value = id;
+                    document.getElementById('edit-id_jenis').value = jenis;
+                    document.getElementById('edit-nama').value = nama;
+                    document.getElementById('edit-tanggal_mulai').value = tanggal;
+                    document.getElementById('edit-lokasi').value = lokasi;
+                    document.getElementById('edit-kondisi').value = kondisi;
+                });
+            });
+        });
+    </script>
+
 </body>
 
 </html>

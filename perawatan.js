@@ -92,6 +92,26 @@ document.getElementById("careForm")
             editRow = null;
 
         } else {
+            fetch("simpan_perawatan.php", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: new URLSearchParams({
+                    jenis_tanaman: jenis,
+                    nama_tanaman: nama,
+                    jenis_perawatan: perawatan,
+                    tanggal_perawatan: tanggal,
+                    keterangan: keterangan,
+                    status_perawatan: status
+                })
+            }).then(response => response.json())
+                .then(data => {
+                    if (!data.success) {
+                        alert(data.message || "Data perawatan gagal disimpan.");
+                    }
+                })
+                .catch(() => alert("Terjadi kesalahan saat menyimpan perawatan."));
 
             const row = document.createElement("tr");
 

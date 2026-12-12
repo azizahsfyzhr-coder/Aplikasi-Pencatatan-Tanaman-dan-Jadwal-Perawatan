@@ -1,3 +1,32 @@
+<?php
+session_start();
+if (isset($_SESSION['username'])) {
+    header("Location: login.php");
+    exit();
+}
+require_once "koneksi.php";
+
+$total_tanaman = 0;
+$total_Minggu_Ini = 0;
+$result = mysqli_query($koneksi, "SELECT COUNT(*) AS total_tanaman FROM tanaman");
+if ($row = mysqli_fetch_assoc($result)) {
+    $total_tanaman = $row['total_tanaman'];
+}
+
+$sql = "SELECT
+            t.id_tanaman,
+            t.id_jenis,
+            nama_tanaman,
+            t.tanggal_mulai,
+            t.lokasi,
+            t.kondisi,
+            jt.nama_jenis AS jenis_tanaman
+        FROM tanaman t
+        JOIN jenis_tanaman jt ON t.id_jenis = jt.id_jenis
+        ORDER BY t.id_tanaman ASC";
+$hasil = mysqli_query($koneksi, $sql);
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -74,7 +103,7 @@
                 <span class="input-group-text bg-white border-none">
                     <i class="fas fa-search text-secondary" style=" color: #888;"></i>
                 </span>
-                <input type="text" class="form-control" placeholder="Cari tanaman, Perawatan, atau Lainnya...">
+                <input id="searchDashboard" type="text" class="form-control" placeholder="Cari tanaman, Perawatan, atau Lainnya...">
             </div>
             <div class="d-flex align-items-center gap-3">
                 <div class="d-flex align-items-center">
@@ -96,7 +125,7 @@
         <div class="sidebar p-3">
             <ul class="nav flex-column">
                 <li class="nav-item">
-                    <a class="nav-link text-black active" href="dashboard.html"><i
+                    <a class="nav-link text-black active" href="dashboard.php"><i
                             class="fas fa-home me-2"></i>Dashboard</a>
                 </li>
                 <li class="nav-item">
@@ -107,7 +136,7 @@
                         Perawatan</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-black" href="riwayat.html"><i class="fas fa-chart-bar me-2"></i>Riwayat</a>
+                    <a class="nav-link text-black" href="riwayat.php"><i class="fas fa-chart-bar me-2"></i>Riwayat</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link text-black" href="laporan.html"><i class="fas fa-cog me-2"></i>Laporan</a>
@@ -132,8 +161,8 @@
                             style="border-left: 8px solid #28a745 !important;">
                             <h5 class="text-secondary fs-6">Total Tanaman</h5>
                             <div class="d-flex justify-content-between align-items-end mt-2">
-                                <h1 class="fw-bold text-success display-5 mb-0">17</h1>
-                                <span class="text-muted small">+2 minggu ini</span>
+                                <h1 class="fw-bold text-success display-5 mb-0"><?php echo $total_tanaman; ?></h1>
+                                <span class="text-muted small">+<?= $total_Minggu_Ini; ?> minggu ini</span>
                             </div>
                         </div>
                     </a>
@@ -154,15 +183,14 @@
                 <div class="card p-4 shadow-sm rounded-4"
                     style="border: 2px solid #c8e6c9 !important; background-color: #ffffff;">
                     <h5 class="fw-bold">Grafik Aktivitas Tanaman</h5>
-                    <div class="text-center">
-                        <img src="grafik.png" alt="Grafik Aktivitas Tanaman" class="img-fluid mt-3"
-                            style="max-width: 100%; height: auto;">
+                    <div style="position: relative; height: 300px; width: 100%;">
+                        <canvas id="grafikAktivitas"></canvas>
                     </div>
                     <!---table--->
                     <div class="table">
                         <h5 class="fw-bold">Aktivitas Terbaru</h5>
                         <div class="table-responsive mt-3">
-                            <table class="table table-striped table-bordered align-middle">
+                            <table id="tabelAktivitas" class="table table-striped table-bordered align-middle">
                                 <thead class="table-light text-center">
                                     <tr>
                                         <th scope="col">Tanggal</th>
@@ -170,75 +198,18 @@
                                         <th scope="col">Nama Tanaman</th>
                                         <th scope="col">Jenis Perawatan</th>
                                         <th scope="col">Keterangan</th>
-                                        <th scope="col">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody class="text-center">
-                                    <tr>
-                                        <td>21/09/2026</td>
-                                        <td>Bunga</td>
-                                        <td>Mawar</td>
-                                        <td>Penyiraman</td>
-                                        <td>Penyiraman 50 ml dilakukan</td>
-                                        <td class="text-center">
-                                            <a href="#" class="btn btn-sm btn-outline-secondary me-1" title="Edit"><i
-                                                    class="fa-solid fa-pencil"></i></a>
-                                            <a href="#" class="btn btn-sm btn-outline-danger" title="Hapus"><i
-                                                    class="fa-solid fa-trash"></i></a>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>22/09/2026</td>
-                                        <td>Bunga</td>
-                                        <td>Mawar</td>
-                                        <td>Pemupukan</td>
-                                        <td>Pupuk organik diberikan</td>
-                                        <td class="text-center">
-                                            <a href="#" class="btn btn-sm btn-outline-secondary me-1" title="Edit"><i
-                                                    class="fa-solid fa-pencil"></i></a>
-                                            <a href="#" class="btn btn-sm btn-outline-danger" title="Hapus"><i
-                                                    class="fa-solid fa-trash"></i></a>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>23/09/2026</td>
-                                        <td>Sayuran</td>
-                                        <td>Cabai</td>
-                                        <td>Penyiraman</td>
-                                        <td>Disiram 100 ml</td>
-                                        <td class="text-center">
-                                            <a href="#" class="btn btn-sm btn-outline-secondary me-1" title="Edit"><i
-                                                    class="fa-solid fa-pencil"></i></a>
-                                            <a href="#" class="btn btn-sm btn-outline-danger" title="Hapus"><i
-                                                    class="fa-solid fa-trash"></i></a>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>24/09/2026</td>
-                                        <td>Sayuran</td>
-                                        <td>Cabai</td>
-                                        <td>Pemupukan</td>
-                                        <td>Pemupukan NPK telah di berikan</td>
-                                        <td class="text-center">
-                                            <a href="#" class="btn btn-sm btn-outline-secondary me-1" title="Edit"><i
-                                                    class="fa-solid fa-pencil"></i></a>
-                                            <a href="#" class="btn btn-sm btn-outline-danger" title="Hapus"><i
-                                                    class="fa-solid fa-trash"></i></a>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>25/09/2026</td>
-                                        <td>Buah-buah</td>
-                                        <td>Strawberry</td>
-                                        <td>Pemangkasan</td>
-                                        <td>Pangkas daun kering</td>
-                                        <td class="text-center">
-                                            <a href="#" class="btn btn-sm btn-outline-secondary me-1" title="Edit"><i
-                                                    class="fa-solid fa-pencil"></i></a>
-                                            <a href="#" class="btn btn-sm btn-outline-danger" title="Hapus"><i
-                                                    class="fa-solid fa-trash"></i></a>
-                                        </td>
-                                    </tr>
+                                    <?php while ($row = mysqli_fetch_assoc($hasil)): ?>
+                                        <tr>
+                                            <td><?php echo htmlspecialchars($row['tanggal_mulai']); ?></td>
+                                            <td><?php echo htmlspecialchars($row['jenis_tanaman']); ?></td>
+                                            <td><?php echo htmlspecialchars($row['nama_tanaman']); ?></td>
+                                            <td>-</td>
+                                            <td>-</td>
+                                        </tr>
+                                    <?php endwhile; ?>
                                 </tbody>
                             </table>
                         </div>
@@ -249,6 +220,7 @@
     </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="js/dashboard.js"></script>
 </body>
 

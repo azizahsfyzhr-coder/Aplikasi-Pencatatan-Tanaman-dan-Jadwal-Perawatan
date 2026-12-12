@@ -8,9 +8,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $nama_lengkap = trim($_POST["nama_lengkap"] ?? "");
     $username     = trim($_POST["username"] ?? "");
     $password     = $_POST["password"] ?? "";
+    $konfirmasi_password = $_POST["confirmPassword"] ?? "";
+    $setuju = isset($_POST["terms"]);
 
-    if ($nama_lengkap === "" || $username === "" || $password === "") {
-        $pesan = "Nama lengkap, username, dan password wajib diisi.";
+    if ($nama_lengkap === "" || $username === "" || $password === "" || $konfirmasi_password === "") {
+        $pesan = "Nama lengkap, username, password, dan konfirmasi password wajib diisi.";
+    } elseif ($password !== $konfirmasi_password) {
+        $pesan = "Konfirmasi password tidak sama dengan password.";
+    } elseif (!$setuju) {
+        $pesan = "Anda harus menyetujui syarat dan ketentuan serta kebijakan privasi.";
     } else {
         // Cek apakah username sudah dipakai
         $cek = mysqli_prepare($koneksi, "SELECT id_user FROM users WHERE username = ?");
@@ -73,12 +79,20 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <h3>Aplikasi Pencatatan Tanaman dan Jadwal Perawatan</h3>
         <h1>Registrasi</h1>
         <p>Buat akun baru untuk mulai mengelola tanaman harian Anda</p>
-        <form id="registrationFrom" method="POST" action="">
+        <?php if ($pesan !== ''): ?>
+            <div class="alert alert-<?= htmlspecialchars($tipe_pesan) ?>">
+                <?= htmlspecialchars($pesan) ?>
+                <?php if ($tipe_pesan === "success"): ?>
+                    <a href="login.php">Masuk sekarang</a>
+                <?php endif; ?>
+            </div>
+        <?php endif; ?>
+        <form id="registrationForm" method="POST" action="">
             <div class="form-group">
                 <label for="name">Nama Lengkap</label>
                 <div class="input-box">
                     <i class="fas fa-user"></i>
-                    <input type="text" id="name" name="name" placeholder="Masukkan nama lengkap Anda" required>
+                    <input type="text" id="name" name="nama_lengkap" placeholder="Masukkan nama lengkap Anda" required>
                 </div>
                 <div class="error-message" id="nameError">Nama tidak boleh kosong</div>
             </div>
@@ -109,29 +123,28 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 </div>
                 <div class="error-message" id="confirmPasswordError">password tidak valid</div>
             </div>
-        </form>
-
-        <!---syarat dan ketentuan--->
-        <div class="terms-group">
-            <div class="d-flex mb-3">
-                <input type="checkbox" id="terms" name="terms" required>
-                <div class="checkmark">
-                    <label for="terms">Saya setuju dengan <a href="#" class="text-dark">syarat dan ketentuan</a>
-                        serta <a href="#" class="text-dark">kebijakan
-                            privasi</a> yang berlaku.</label>
-                    <div class="error-message" id="termsError">Anda harus menyetujui syarat dan ketentuan serta
-                        kebijakan
-                        privasi
+            <!---syarat dan ketentuan--->
+            <div class="terms-group">
+                <div class="d-flex mb-3">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <div class="checkmark">
+                        <label for="terms">Saya setuju dengan <a href="#" class="text-dark">syarat dan ketentuan</a>
+                            serta <a href="#" class="text-dark">kebijakan
+                                privasi</a> yang berlaku.</label>
+                        <div class="error-message" id="termsError">Anda harus menyetujui syarat dan ketentuan serta
+                            kebijakan
+                            privasi
+                        </div>
                     </div>
                 </div>
+                <button type="submit" class="btn-daftar" id="registerButton">Daftar</button>
+                <div class="d-flex align-items-center my-3">
+                    <div class="flex-grow-1 border-bottom border-dark"></div>
+                    <span class="px-3">Sudah punya akun? <a href="login.php" class="fw-bold text-dark">Login</a></span>
+                    <div class="flex-grow-1 border-bottom border-dark"></div>
+                </div>
             </div>
-            <button type="submit" class="btn-daftar" id="registerButton">Daftar</button>
-            <div class="d-flex align-items-center my-3">
-                <div class="flex-grow-1 border-bottom border-dark"></div>
-                <span class="px-3">Sudah punya akun? <a href="login.html" class="fw-bold text-dark">Login</a></span>
-                <div class="flex-grow-1 border-bottom border-dark"></div>
-            </div>
-        </div>
+        </form>
     </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

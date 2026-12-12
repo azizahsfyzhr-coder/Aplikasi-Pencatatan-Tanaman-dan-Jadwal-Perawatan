@@ -1,3 +1,24 @@
+<?php
+session_start();
+if (isset($_SESSION['username'])) {
+    header("Location: login.php");
+    exit();
+}
+require_once "koneksi.php";
+
+$sql = "SELECT
+            t.id_tanaman,
+            t.id_jenis,
+            t.nama_tanaman,
+            t.tanggal_mulai AS tanggal,
+            t.lokasi,
+            t.kondisi,
+            jt.nama_jenis AS jenis_tanaman
+        FROM tanaman t
+        JOIN jenis_tanaman jt ON t.id_jenis = jt.id_jenis
+        ORDER BY t.id_tanaman ASC";
+$hasil = mysqli_query($koneksi, $sql);
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -100,10 +121,10 @@
         <div class="sidebar p-3">
             <ul class="nav flex-column">
                 <li class="nav-item">
-                    <a class="nav-link text-black" href="dashboard.html"><i class="fas fa-home me-2"></i>Dashboard</a>
+                    <a class="nav-link text-black" href="dashboard.php"><i class="fas fa-home me-2"></i>Dashboard</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-black" href="tanaman.html"><i class="fas fa-leaf me-2"></i>Tanaman</a>
+                    <a class="nav-link text-black" href="tanaman.php"><i class="fas fa-leaf me-2"></i>Tanaman</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link text-black" href="perawatan.html"><i class="fas fa-calendar-alt me-2"></i>
@@ -134,15 +155,13 @@
                     style="border: 2px solid #c8e6c9 !important; background-color: #add49d;">
                     <div class="d-flex align-items-center gap-4 flex-wrap">
                         <div class="flex-fill">
-                            <label class="form-label mb-2 text-dark" style="font-size: 20px;">Pilih Nama Tanaman</label>
-                            <select class="form-select mt-1" style="width: 350px; height: 40px; border-radius: 10px;">
-                                <option value="">Semua</option>
-                                <option value="1">Mawar</option>
-                                <option value="2">Cabai</option>
-                                <option value="3">Stawberry</option>
-                                <option value="4">Anggrek</option>
-                                <option value="5">Matahari</option>
-                            </select>
+                            <label class="form-label mb-2 text-dark" style="font-size: 20px;">Cari Nama Tanaman</label>
+                            <div class="input-group" style="width: 350px; height: 40px; border-radius: 10px;">
+                                <span class=" input-group-text bg-white border-none">
+                                    <i class="fas fa-search text-secondary" style="color: #888;"></i>
+                                </span>
+                                <input type="text" class="form-control" placeholder="Cari Nama Tanaman">
+                            </div>
                         </div>
                         <div class="flex-fill">
                             <label class="form-label mb-2 text-dark" style="font-size: 20px;">Jenis Perawatan</label>
@@ -151,12 +170,13 @@
                                 <option value="1">Pemupukan</option>
                                 <option value="2">Penyiraman</option>
                                 <option value="3">Pemangkasan</option>
+                                <option value="4">Pengendalian Hama</option>
                             </select>
                         </div>
                     </div>
                 </div>
             </div>
-            
+
             <!---table--->
             <div class="container-fluid">
                 <div class="card p-4 shadow-sm rounded-4"
@@ -167,86 +187,29 @@
                             <thead class="table-light text-center">
                                 <tr>
                                     <th scope="col">Tanggal</th>
-                                    <th scope="col">Jenis Tanaman</th>
                                     <th scope="col">Nama Tanaman</th>
+                                    <th scope="col">Lokasi</th>
                                     <th scope="col">Jenis Perawatan</th>
                                     <th scope="col">Keterangan</th>
-                                    <th scope="col">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody class="text-center">
-                                <tr>
-                                    <td>21/09/2026</td>
-                                    <td>Bunga</td>
-                                    <td>Mawar</td>
-                                    <td>Penyiraman</td>
-                                    <td>Penyiraman 50 ml dilakukan</td>
-                                    <td class="text-center">
-                                        <a href="#" class="btn btn-sm btn-outline-secondary me-1" title="Edit"><i
-                                                class="fa-solid fa-pencil"></i></a>
-                                        <a href="#" class="btn btn-sm btn-outline-danger" title="Hapus"><i
-                                                class="fa-solid fa-trash"></i></a>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>22/09/2026</td>
-                                    <td>Bunga</td>
-                                    <td>Mawar</td>
-                                    <td>Pemupukan</td>
-                                    <td>Pupuk organik diberikan</td>
-                                    <td class="text-center">
-                                        <a href="#" class="btn btn-sm btn-outline-secondary me-1" title="Edit"><i
-                                                class="fa-solid fa-pencil"></i></a>
-                                        <a href="#" class="btn btn-sm btn-outline-danger" title="Hapus"><i
-                                                class="fa-solid fa-trash"></i></a>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>23/09/2026</td>
-                                    <td>Sayuran</td>
-                                    <td>Cabai</td>
-                                    <td>Penyiraman</td>
-                                    <td>Disiram 100 ml</td>
-                                    <td class="text-center">
-                                        <a href="#" class="btn btn-sm btn-outline-secondary me-1" title="Edit"><i
-                                                class="fa-solid fa-pencil"></i></a>
-                                        <a href="#" class="btn btn-sm btn-outline-danger" title="Hapus"><i
-                                                class="fa-solid fa-trash"></i></a>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>24/09/2026</td>
-                                    <td>Sayuran</td>
-                                    <td>Cabai</td>
-                                    <td>Pemupukan</td>
-                                    <td>Pemupukan NPK telah di berikan</td>
-                                    <td class="text-center">
-                                        <a href="#" class="btn btn-sm btn-outline-secondary me-1" title="Edit"><i
-                                                class="fa-solid fa-pencil"></i></a>
-                                        <a href="#" class="btn btn-sm btn-outline-danger" title="Hapus"><i
-                                                class="fa-solid fa-trash"></i></a>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>25/09/2026</td>
-                                    <td>Buah-buah</td>
-                                    <td>Strawberry</td>
-                                    <td>Pemangkasan</td>
-                                    <td>Pangkas daun kering</td>
-                                    <td class="text-center">
-                                        <a href="#" class="btn btn-sm btn-outline-secondary me-1" title="Edit"><i
-                                                class="fa-solid fa-pencil"></i></a>
-                                        <a href="#" class="btn btn-sm btn-outline-danger" title="Hapus"><i
-                                                class="fa-solid fa-trash"></i></a>
-                                    </td>
-                                </tr>
-
+                                <?php
+                                while ($row = mysqli_fetch_assoc($hasil)): ?>
+                                    <tr>
+                                        <td><?php echo htmlspecialchars($row['tanggal']); ?></td>
+                                        <td><?php echo htmlspecialchars($row['nama_tanaman']); ?></td>
+                                        <td><?php echo htmlspecialchars($row['lokasi']); ?></td>
+                                        <td><?php echo htmlspecialchars($row['jenis_perawatan']); ?></td>
+                                        <td><?php echo htmlspecialchars($row['keterangan']); ?></td>
+                                    </tr>
+                                <?php endwhile; ?>
                             </tbody>
                         </table>
                     </div>
                 </div>
             </div>
-        </div>  
+        </div>
     </div>
 </body>
 
