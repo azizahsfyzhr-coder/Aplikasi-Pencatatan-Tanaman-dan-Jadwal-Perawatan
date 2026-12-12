@@ -5,7 +5,6 @@
 
 body {
     background-color: #f8f9fa;
-    font-family: Arial, sans-serif;
 }
 
 
@@ -91,7 +90,6 @@ body {
     text-decoration: none;
     border-top-left-radius: 20px;
     border-bottom-left-radius: 20px;
-    font-size: 14px;
 }
 
 /* MENU AKTIF */

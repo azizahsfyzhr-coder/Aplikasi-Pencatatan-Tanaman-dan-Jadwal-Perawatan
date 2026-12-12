@@ -38,7 +38,7 @@ document.getElementById("loginForm").addEventListener("submit", function(event) 
 
     errorMessage.textContent = "";
 
-    if (username === "" || password === "") {
+    if (!username || !password) {
 
         errorMessage.textContent = "Username dan password harus diisi.";
 
