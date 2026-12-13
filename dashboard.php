@@ -8,9 +8,33 @@ require_once "koneksi.php";
 
 $total_tanaman = 0;
 $total_Minggu_Ini = 0;
+$total_tanaman_butuh_perhatian = 0;
+$total_tanaman_butuh_perhatian_baru = 0;
 $result = mysqli_query($koneksi, "SELECT COUNT(*) AS total_tanaman FROM tanaman");
 if ($row = mysqli_fetch_assoc($result)) {
     $total_tanaman = $row['total_tanaman'];
+}
+
+$result = mysqli_query(
+    $koneksi,
+    "SELECT COUNT(*) AS total_butuh_perhatian
+     FROM tanaman
+     WHERE kondisi IN ('3', '4')"
+);
+if ($row = mysqli_fetch_assoc($result)) {
+    $total_tanaman_butuh_perhatian = $row['total_butuh_perhatian'];
+}
+
+$result = mysqli_query(
+    $koneksi,
+    "SELECT COUNT(*) AS total_butuh_perhatian_baru
+     FROM tanaman
+     WHERE kondisi IN ('3', '4')
+       AND tanggal_mulai >= DATE_SUB(CURDATE(), INTERVAL WEEKDAY(CURDATE()) DAY)
+       AND tanggal_mulai <= CURDATE()"
+);
+if ($row = mysqli_fetch_assoc($result)) {
+    $total_tanaman_butuh_perhatian_baru = $row['total_butuh_perhatian_baru'];
 }
 
 $sql = "SELECT
@@ -192,7 +216,7 @@ $hasil = mysqli_query($koneksi, $sql);
                     <a class="nav-link text-black" href="laporan.php"><i class="fas fa-cog me-2"></i>Laporan</a>
                 </li>
                 <li class="nav-item">
-                   <a class="nav-link text-black" href="#" onclick="bukaModalLogout(event)"><i class="fas fa-sign-out-alt me-2"></i>Logout</a>
+                    <a class="nav-link text-black" href="#" onclick="bukaModalLogout(event)"><i class="fas fa-sign-out-alt me-2"></i>Logout</a>
                 </li>
             </ul>
         </div>
@@ -221,8 +245,8 @@ $hasil = mysqli_query($koneksi, $sql);
                             style="border-left: 8px solid #28a745 !important;">
                             <h5 class="text-secondary fs-6">Tanaman Butuh Perhatian</h5>
                             <div class="d-flex justify-content-between align-items-end mt-2">
-                                <h1 class="fw-bold text-success display-5 mb-0">3</h1>
-                                <span class="text-muted small">+2 baru</span>
+                                <h1 class="fw-bold text-success display-5 mb-0"><?php echo $total_tanaman_butuh_perhatian; ?></h1>
+                                <span class="text-muted small">+<?php echo $total_tanaman_butuh_perhatian_baru; ?> baru</span>
                             </div>
                         </div>
                     </a>
@@ -238,7 +262,14 @@ $hasil = mysqli_query($koneksi, $sql);
                     </div>
                     <!---table--->
                     <div class="table">
-                        <h5 class="fw-bold">Aktivitas Terbaru</h5>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <h5 class="fw-bold mb-0">Aktivitas Terbaru</h5>
+                            <a href="riwayat.php"
+                                class="btn btn-success btn-sm text-dark"
+                                style="background-color: #70bd73; border: none;">
+                                Lihat Semua
+                            </a>
+                        </div>
                         <div class="table-responsive mt-3">
                             <table id="tabelAktivitas" class="table table-striped table-bordered align-middle">
                                 <thead class="table-light text-center">
@@ -272,7 +303,7 @@ $hasil = mysqli_query($koneksi, $sql);
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="js/dashboard.js"></script>
-    <?php include 'modal_logout.php'; ?>s
+    <?php include 'modal_logout.php'; ?>
 </body>
 
 </html>

@@ -129,7 +129,8 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
         }
 
         .input-tanaman {
-            margin-top: -10px;
+            margin-top: 0;
+            flex-shrink: 0;
         }
     </style>
 </head>
@@ -254,10 +255,18 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
             <div class="container-fluid">
                 <div class="card p-4 shadow-sm rounded-4"
                     style="border: 2px solid #c8e6c9 !important; background-color: #ffffff;">
-                    <h5 class="fw-bold">Daftar Tanaman</h5>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <h5 class="fw-bold mb-0">Daftar Tanaman</h5>
+                        <button type="button" class="btn btn-success text-black"
+                            data-bs-toggle="modal"
+                            data-bs-target="#modalTambah"
+                            style="background-color: #70bd73; border: none; border-radius: 10px; height: 40px;">
+                            <i class="fas fa-plus me-2 text-black"></i>Tambah Tanaman
+                        </button>
+                    </div>
 
-                    <div class="d-flex align-items-center gap-3 mt-3">
-                        <div class="input-group" style="width: 300px; height: 40px;">
+                    <div class="d-flex align-items-center gap-2 mt-3 flex-wrap">
+                        <div class="input-group" style="width: 260px; height: 40px;">
                             <span class="input-group-text bg-white border-none">
                                 <i class="fas fa-search text-secondary" style=" color: #888;"></i>
                             </span>
@@ -267,7 +276,7 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
                         <!-- Filter Jenis Tanaman dan Lokasi -->
                         <div class="d-flex align-items-center gap-2">
                             <label class="mb-0 text-nowrap">Jenis Tanaman</label>
-                            <select id="filterJenisTanaman" name="jenis" class="form-select">
+                            <select id="filterJenisTanaman" name="jenis" class="form-select" style="width: 110px;">
                                 <option value="semua" selected>Semua</option>
                                 <?php foreach ($daftar_jenis as $j): ?>
                                     <option value="<?php echo htmlspecialchars($j['id_jenis']); ?>">
@@ -277,14 +286,14 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
                             </select>
                         </div>
                         <div class="d-flex align-items-center gap-2">
-                            <label for="filterLokasi" class="form-label mb-0"> Pilih Lokasi</label>
-                            <input id="filterLokasi" class="form-control mx-auto"
-                                style="width: 150px; height: 40px; border-radius: 10px;"
+                            <label for="filterLokasi" class="form-label mb-0"> Lokasi</label>
+                            <input id="filterLokasi" class="form-control"
+                                style="width: 130px; height: 40px; border-radius: 10px;"
                                 type="text"
                                 name="lokasi"
                                 list="opsiLokasi"
                                 class="form-control"
-                                placeholder="Ketik atau pilih lokasi...">
+                                placeholder="Cari lokasi...">
 
                             <datalist id="opsiLokasi">
                                 <?php foreach ($daftar_lokasi as $lok): ?>
@@ -292,13 +301,15 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
                                 <?php endforeach; ?>
                             </datalist>
                         </div>
-                        <!-- Tombol Filter tambah tanaman  -->
-                        <div class="input-tanaman ms-auto" style="margin-top: -100px;">
-                            <button type="button" class="btn btn-success ms-auto text-black" data-bs-toggle="modal"
-                                data-bs-target="#modalTambah"
-                                style="background-color: #70bd73; border: none; border-radius: 10px; height: 40px;">
-                                <i class="fas fa-plus me-2 text-black"></i>Tambah Tanaman
-                            </button>
+                        <div class="d-flex align-items-center gap-2">
+                            <label for="filterKondisi" class="mb-0 text-nowrap">Kondisi</label>
+                            <select id="filterKondisi" class="form-select" style="width: 130px;">
+                                <option value="semua" selected>Semua</option>
+                                <option value="Baru ditanam">Baru ditanam</option>
+                                <option value="Sehat">Sehat</option>
+                                <option value="Sakit/hama">Sakit/hama</option>
+                                <option value="Layu">Layu</option>
+                            </select>
                         </div>
                     </div>
                     <!-- Tabel Daftar Tanaman -->
@@ -310,7 +321,7 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
                                         <th scope="col">NO</th>
                                         <th scope="col">Jenis Tanaman</th>
                                         <th scope="col">Nama Tanaman</th>
-                                        <th scope="col">Tanggal Tanam</th>
+                                        <th scope="col">Tanggal Mulai</th>
                                         <th scope="col">Lokasi</th>
                                         <th scope="col">Kondisi</th>
                                         <th scope="col">Aksi</th>

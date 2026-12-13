@@ -121,7 +121,7 @@ if (isset($_POST['login'])) {
 
         <div class="register-link">
             <span>Belum punya akun?</span>
-            <a href="index.php">Buat akun</a>
+            <a href="registrasi.php">Buat akun</a>
         </div>
 
     </div>

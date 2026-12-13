@@ -87,6 +87,7 @@ document.addEventListener("keydown", function (event) {
 const searchNama = document.getElementById("filterNamaTanaman");
 const filterJenis = document.getElementById("filterJenisTanaman");
 const filterLokasi = document.getElementById("filterLokasi");
+const filterKondisi = document.getElementById("filterKondisi");
 const tabelTanaman = document.getElementById("tabelTanaman");
 
 if (tabelTanaman) {
@@ -105,6 +106,7 @@ if (tabelTanaman) {
         function filterTanaman() {
             const kataNama = (searchNama ? searchNama.value : "").toLowerCase().trim();
             const kataLokasi = (filterLokasi ? filterLokasi.value : "").toLowerCase().trim();
+            const kondisiDipilih = (filterKondisi ? filterKondisi.value : "semua").toLowerCase().trim();
 
             const selectedOption =
                 filterJenis && filterJenis.selectedIndex >= 0
@@ -125,12 +127,17 @@ if (tabelTanaman) {
                 const kolomJenis = (row.cells[1]?.textContent || "").toLowerCase();
                 const kolomNama = (row.cells[2]?.textContent || "").toLowerCase();
                 const kolomLokasi = (row.cells[4]?.textContent || "").toLowerCase();
+                const kolomKondisi = (row.cells[5]?.textContent || "").toLowerCase();
 
                 const cocokNama = !kataNama || kolomNama.includes(kataNama);
                 const cocokJenis = !teksJenisDipilih || kolomJenis.includes(teksJenisDipilih);
                 const cocokLokasi = !kataLokasi || kolomLokasi.includes(kataLokasi);
+                const cocokKondisi =
+                    !kondisiDipilih ||
+                    kondisiDipilih === "semua" ||
+                    kolomKondisi.includes(kondisiDipilih);
 
-                const tampil = cocokNama && cocokJenis && cocokLokasi;
+                const tampil = cocokNama && cocokJenis && cocokLokasi && cocokKondisi;
                 row.style.display = tampil ? "" : "none";
                 if (tampil) visibleCount++;
             });
@@ -143,5 +150,6 @@ if (tabelTanaman) {
         }
         if (filterJenis) filterJenis.addEventListener("change", filterTanaman);
         if (filterLokasi) filterLokasi.addEventListener("input", filterTanaman);
+        if (filterKondisi) filterKondisi.addEventListener("change", filterTanaman);
     }
 }
