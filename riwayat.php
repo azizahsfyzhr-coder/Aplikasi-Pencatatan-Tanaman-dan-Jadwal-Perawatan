@@ -8,12 +8,14 @@ require_once "koneksi.php";
 
 $sql = "SELECT 
             cp.tanggal,
+            jt.nama_jenis AS jenis_tanaman,
             t.nama_tanaman,
             t.lokasi,
             jp.nama_perawatan AS jenis_perawatan,
             cp.keterangan
         FROM catatan_perawatan cp
         LEFT JOIN tanaman t ON cp.id_tanaman = t.id_tanaman
+        LEFT JOIN jenis_tanaman jt ON t.id_jenis = jt.id_jenis
         LEFT JOIN jenis_perawatan jp ON cp.id_perawatan = jp.id_perawatan
         ORDER BY cp.tanggal DESC, cp.id_catatan DESC";
 $hasil = mysqli_query($koneksi, $sql);
