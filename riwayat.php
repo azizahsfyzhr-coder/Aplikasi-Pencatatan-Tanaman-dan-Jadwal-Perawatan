@@ -6,6 +6,7 @@ if (!isset($_SESSION['username'])) {
 }
 require_once "koneksi.php";
 
+// Mengambil data tanaman beserta jenis tanaman dan riwayat perawatannya.
 $sql = "SELECT
             t.id_tanaman,
             t.id_jenis,
@@ -13,9 +14,13 @@ $sql = "SELECT
             t.tanggal_mulai AS tanggal,
             t.lokasi,
             t.kondisi,
-            jt.nama_jenis AS jenis_tanaman
+            jt.nama_jenis AS jenis_tanaman,
+            jp.nama_perawatan AS jenis_perawatan,
+            cp.keterangan
         FROM tanaman t
         JOIN jenis_tanaman jt ON t.id_jenis = jt.id_jenis
+        LEFT JOIN catatan_perawatan cp ON t.id_tanaman = cp.id_tanaman
+        LEFT JOIN jenis_perawatan jp ON cp.id_perawatan = jp.id_perawatan
         ORDER BY t.id_tanaman ASC";
 $hasil = mysqli_query($koneksi, $sql);
 ?>
@@ -99,19 +104,64 @@ $hasil = mysqli_query($koneksi, $sql);
                 <span class="input-group-text bg-white border-none">
                     <i class="fas fa-search text-secondary" style=" color: #888;"></i>
                 </span>
-                <input type="text" class="form-control" placeholder="Cari tanaman, Perawatan, atau Lainnya...">
+                <input id="searchTanaman" type="text" class="form-control" placeholder="Cari tanaman, Perawatan, atau Lainnya...">
             </div>
+            <!-- user icon and name -->
             <div class="d-flex align-items-center gap-3">
                 <div class="d-flex align-items-center">
                     <a class="fas fa-user-circle me-1 text-decoration-none" href="#"
                         style="font-size: 1.5rem; color: #888;"></a>
                     <p class="ms-1 me-2" style="margin: 0; font-size: 14px; color: black;">Nama Pengguna</p>
                 </div>
+
+                <!-- notification and settings icons -->
                 <div class="icon-bell">
-                    <a class="fas fa-bell text-decoration-none" href="#" style="font-size: 1.5rem; color: white;"></a>
+                    <a
+                        id="bellIcon"
+                        class="fas fa-bell text-decoration-none"
+                        href="#"
+                        aria-expanded="false"
+                        aria-controls="notificationDropdown"
+                        style="font-size: 1.5rem; color: white;"></a>
+
+                    <div
+                        id="notificationDropdown"
+                        class="card shadow-sm p-3"
+                        style="display: none; position: absolute; right: 10px; top: 60px; width: 300px; z-index: 1000;">
+                        <h6 class="fw-bold">Notifikasi</h6>
+                        <ul class="list-unstyled mb-0">
+                            <li class="border-bottom py-2">
+                                <a href="#" class="text-decoration-none text-dark">Cek tanaman yg butuh perhatian</a>
+                            </li>
+                            <li class="border-bottom py-2">
+                                <a href="#" class="text-decoration-none text-dark">Lihat jadwal perawatan terbaru</a>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
                 <div class="icon-pengaturan">
-                    <a class="fas fa-cog text-decoration-none" href="#" style="font-size: 1.5rem; color: #888;"></a>
+                    <a
+                        id="settingsIcon"
+                        class="fas fa-cog text-decoration-none"
+                        href="#"
+                        aria-expanded="false"
+                        aria-controls="settingsDropdown"
+                        style="font-size: 1.5rem; color: #888;"></a>
+
+                    <div
+                        id="settingsDropdown"
+                        class="card shadow-sm p-3"
+                        style="display: none; position: absolute; right: 10px; top: 60px; width: 300px; z-index: 1000;">
+                        <h6 class="fw-bold">Pengaturan</h6>
+                        <ul class="list-unstyled mb-0">
+                            <li class="border-bottom py-2">
+                                <a href="#" class="text-decoration-none text-dark">Profil</a>
+                            </li>
+                            <li class="border-bottom py-2">
+                                <a href="#" class="text-decoration-none text-dark">Pengaturan Akun</a>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
@@ -138,7 +188,7 @@ $hasil = mysqli_query($koneksi, $sql);
                     <a class="nav-link text-black" href="laporan.php"><i class="fas fa-cog me-2"></i>Laporan</a>
                 </li>
                 <li class="nav-item">
-                      <a class="nav-link text-black" href="#" onclick="bukaModalLogout(event)"><i class="fas fa-sign-out-alt me-2"></i>Logout</a>
+                    <a class="nav-link text-black" href="#" onclick="bukaModalLogout(event)"><i class="fas fa-sign-out-alt me-2"></i>Logout</a>
                 </li>
             </ul>
         </div>
@@ -151,6 +201,7 @@ $hasil = mysqli_query($koneksi, $sql);
 
             <!---card--->
             <div class="container">
+                <!-- Filter pencarian nama dan jenis perawatan. -->
                 <div class="card p-4 shadow-sm rounded-4"
                     style="border: 2px solid #c8e6c9 !important; background-color: #add49d;">
                     <div class="d-flex align-items-center gap-4 flex-wrap">
@@ -160,17 +211,17 @@ $hasil = mysqli_query($koneksi, $sql);
                                 <span class=" input-group-text bg-white border-none">
                                     <i class="fas fa-search text-secondary" style="color: #888;"></i>
                                 </span>
-                                <input type="text" class="form-control" placeholder="Cari Nama Tanaman">
+                                <input id="filterNamaRiwayat" type="text" class="form-control" placeholder="Cari Nama Tanaman">
                             </div>
                         </div>
                         <div class="flex-fill">
                             <label class="form-label mb-2 text-dark" style="font-size: 20px;">Jenis Perawatan</label>
-                            <select class="form-select mt-1" style="width: 350px; height: 40px; border-radius: 10px;">
-                                <option value="">Semua</option>
-                                <option value="1">Pemupukan</option>
-                                <option value="2">Penyiraman</option>
-                                <option value="3">Pemangkasan</option>
-                                <option value="4">Pengendalian Hama</option>
+                            <select id="filterJenisPerawatan" class="form-select mt-1" style="width: 350px; height: 40px; border-radius: 10px;">
+                                <option value="semua" selected>Semua</option>
+                                <option value="Pemupukan">Pemupukan</option>
+                                <option value="Penyiraman">Penyiraman</option>
+                                <option value="Pemangkasan">Pemangkasan</option>
+                                <option value="Pengendalian Hama">Pengendalian Hama</option>
                             </select>
                         </div>
                     </div>
@@ -179,14 +230,16 @@ $hasil = mysqli_query($koneksi, $sql);
 
             <!---table--->
             <div class="container-fluid">
+                <!-- Menampilkan hasil data riwayat dalam tabel. -->
                 <div class="card p-4 shadow-sm rounded-4"
                     style="border: 2px solid #c8e6c9 !important; background-color: #ffffff;">
                     <h5 class="fw-bold">Table Riwayat Aktifitas</h5>
                     <div class="table-responsive mt-3">
-                        <table class="table table-striped table-bordered align-middle">
+                        <table id="tabelRiwayat" class="table table-striped table-bordered align-middle">
                             <thead class="table-light text-center">
                                 <tr>
                                     <th scope="col">Tanggal</th>
+                                    <th scope="col">Jenis Tanaman</th>
                                     <th scope="col">Nama Tanaman</th>
                                     <th scope="col">Lokasi</th>
                                     <th scope="col">Jenis Perawatan</th>
@@ -198,10 +251,11 @@ $hasil = mysqli_query($koneksi, $sql);
                                 while ($row = mysqli_fetch_assoc($hasil)): ?>
                                     <tr>
                                         <td><?php echo htmlspecialchars($row['tanggal']); ?></td>
-                                        <td><?php echo htmlspecialchars($row['nama_tanaman']); ?></td>
+                                        <td><?php echo htmlspecialchars($row['jenis_tanaman']); ?></td>
+                                        <td><?php echo htmlspecialchars($row['nama_tanaman'] ?? '-'); ?></td>
                                         <td><?php echo htmlspecialchars($row['lokasi']); ?></td>
-                                        <td><?php echo htmlspecialchars($row['jenis_perawatan']); ?></td>
-                                        <td><?php echo htmlspecialchars($row['keterangan']); ?></td>
+                                        <td><?php echo htmlspecialchars($row['jenis_perawatan'] ?? '-'); ?></td>
+                                        <td><?php echo htmlspecialchars($row['keterangan'] ?? '-'); ?></td>
                                     </tr>
                                 <?php endwhile; ?>
                             </tbody>
@@ -211,6 +265,9 @@ $hasil = mysqli_query($koneksi, $sql);
             </div>
         </div>
     </div>
+    <!-- Memuat Bootstrap, filter Riwayat, dan modal logout. -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/riwayat.js"></script>
     <?php include 'modal_logout.php'; ?>
 </body>
 
