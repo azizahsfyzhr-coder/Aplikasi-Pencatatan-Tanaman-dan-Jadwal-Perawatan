@@ -1,4 +1,35 @@
+<?php
+session_start();
+include 'koneksi.php';
 
+
+$error = "";
+
+if (isset($_POST['login'])) {
+    $username = mysqli_real_escape_string($koneksi, $_POST['username']);
+    $password = $_POST['password'];
+
+    // Mencari data user berdasarkan username di tabel users
+    $query = mysqli_query($koneksi, "SELECT * FROM users WHERE username = '$username'");
+
+    if (mysqli_num_rows($query) === 1) {
+        $row = mysqli_fetch_assoc($query);
+
+        // Mengecek kecocokan password (mendukung password biasa maupun password_hash)
+        if ($password === $row['password'] || password_verify($password, $row['password'])) {
+            $_SESSION['login'] = true;
+            $_SESSION['id_user'] = $row['id_user'] ?? $row['id'] ?? '';
+            $_SESSION['username'] = $row['username'];
+            $_SESSION['nama'] = $row['nama_lengkap'] ?? $row['nama'] ?? $row['username'];
+
+            header("Location: dashboard.php");
+            exit;
+        }
+    }
+
+    $error = "Username atau Password salah!";
+}
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -38,7 +69,7 @@
             Anda
         </p>
 
-        <form id="loginForm">
+        <form method="POST" action="">
 
             <div class="form-group">
                 <label for="username">Username</label>
@@ -49,6 +80,7 @@
                     <input
                         type="text"
                         id="username"
+                        name="username"
                         placeholder="Masukkan Username"
                         required
                     >
@@ -64,18 +96,24 @@
                     <input
                         type="password"
                         id="password"
+                        name="password"
                         placeholder="Masukkan Password"
                         required
                     >
 
                     <i class="fa-regular fa-eye toggle-password"
-                       id="togglePassword"></i>
+                       id="togglePassword"
+                       onclick="lihatPassword()"></i>
                 </div>
             </div>
 
-            <p id="errorMessage"></p>
+            <?php if ($error != "") : ?>
+                <p id="errorMessage" style="color: #dc2626; font-size: 13px; margin-bottom: 10px; font-weight: 600;">
+                    <?= $error; ?>
+                </p>
+            <?php endif; ?>
 
-            <button type="submit" class="login-button">
+            <button type="submit" name="login" class="login-button">
                 Login
             </button>
 
@@ -83,15 +121,27 @@
 
         <div class="register-link">
             <span>Belum punya akun?</span>
-            <a href="registrasi.html">Buat akun</a>
+            <a href="index.php">Buat akun</a>
         </div>
 
     </div>
 
 </main>
 
-<script src="js/login.js"></script>
+<script>
+// Fitur ikon mata untuk intip/sembunyikan password
+function lihatPassword() {
+    const passInput = document.getElementById('password');
+    const toggleIcon = document.getElementById('togglePassword');
+    if (passInput.type === 'password') {
+        passInput.type = 'text';
+        toggleIcon.classList.replace('fa-eye', 'fa-eye-slash');
+    } else {
+        passInput.type = 'password';
+        toggleIcon.classList.replace('fa-eye-slash', 'fa-eye');
+    }
+}
+</script>
 
 </body>
 </html>
-```

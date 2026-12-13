@@ -1,6 +1,6 @@
 <?php
 session_start();
-if (isset($_SESSION['username'])) {
+if (!isset($_SESSION['username'])) {
     header("Location: login.php");
     exit();
 }
@@ -132,17 +132,16 @@ $hasil = mysqli_query($koneksi, $sql);
                     <a class="nav-link text-black" href="tanaman.php"><i class="fas fa-leaf me-2"></i>Tanaman</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-black" href="perawatan.html"><i class="fas fa-calendar-alt me-2"></i>
-                        Perawatan</a>
+                    <a class="nav-link text-black" href="perawatan.php"><i class="fas fa-calendar-alt me-2"></i>Perawatan</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link text-black" href="riwayat.php"><i class="fas fa-chart-bar me-2"></i>Riwayat</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-black" href="laporan.html"><i class="fas fa-cog me-2"></i>Laporan</a>
+                    <a class="nav-link text-black" href="laporan.php"><i class="fas fa-cog me-2"></i>Laporan</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-black" href="logout.html"><i class="fas fa-sign-out-alt me-2"></i>Logout</a>
+                   <a class="nav-link text-black" href="#" onclick="bukaModalLogout(event)"><i class="fas fa-sign-out-alt me-2"></i>Logout</a>
                 </li>
             </ul>
         </div>
@@ -222,6 +221,7 @@ $hasil = mysqli_query($koneksi, $sql);
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="js/dashboard.js"></script>
+    <?php include 'modal_logout.php'; ?>s
 </body>
 
 </html>

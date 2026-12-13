@@ -1,6 +1,6 @@
 <?php
 session_start();
-if (isset($_SESSION['username'])) {
+if (!isset($_SESSION['username'])) {
     header("Location: login.php");
     exit();
 }
@@ -156,17 +156,18 @@ $hasil = mysqli_query($koneksi, $sql);
                             class="fas fa-leaf me-2"></i>Tanaman</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-black" href="perawatan.html"><i class="fas fa-calendar-alt me-2"></i>
+                    <a class="nav-link text-black" href="perawatan.php"><i class="fas fa-calendar-alt me-2"></i>
                         Perawatan</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link text-black" href="riwayat.php"><i class="fas fa-chart-bar me-2"></i>Riwayat</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-black" href="laporan.html"><i class="fas fa-cog me-2"></i>Laporan</a>
+                    <a class="nav-link text-black" href="laporan.php"><i class="fas fa-cog me-2"></i>Laporan</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-black" href="#"><i class="fas fa-sign-out-alt me-2"></i>Logout</a>
+                     <a class="nav-link text-black" href="#" onclick="bukaModalLogout(event)"><i class="fas fa-sign-out-alt me-2"></i>Logout</a>
+                </li> 
                 </li>
             </ul>
         </div>
@@ -414,6 +415,7 @@ $hasil = mysqli_query($koneksi, $sql);
             });
         });
     </script>
+    <?php include 'modal_logout.php'; ?>
 
 </body>
 

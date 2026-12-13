@@ -1,3 +1,12 @@
+<?php
+session_start();
+if (!isset($_SESSION['username'])) {
+    header("Location: login.php");
+    exit();
+}
+require_once "koneksi.php";
+?>
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -82,10 +91,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link text-black active" href="perawatan.html">
-                        <i class="fas fa-calendar-alt me-2"></i>
-                        Perawatan
-                    </a>
+                    <a class="nav-link text-black active" href="perawatan.php"><i class="fas fa-calendar-alt me-2"></i>Perawatan</a>
                 </li>
 
                 <li class="nav-item">
@@ -96,17 +102,14 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link text-black" href="laporan.html">
+                    <a class="nav-link text-black" href="laporan.php">
                         <i class="fas fa-cog me-2"></i>
                         Laporan
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link text-black" href="#">
-                        <i class="fas fa-sign-out-alt me-2"></i>
-                        Logout
-                    </a>
+                     <a class="nav-link text-black" href="#" onclick="bukaModalLogout(event)"><i class="fas fa-sign-out-alt me-2"></i>Logout</a>
                 </li>
 
             </ul>
@@ -521,6 +524,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script src="js/perawatan.js"></script>
+    <?php include 'modal_logout.php'; ?>
 
 </body>
 
