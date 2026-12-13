@@ -6,35 +6,16 @@ if (!isset($_SESSION['username'])) {
 }
 require_once "koneksi.php";
 
-<<<<<<< HEAD
 $sql = "SELECT 
             cp.tanggal,
-=======
-// Mengambil data tanaman beserta jenis tanaman dan riwayat perawatannya.
-$sql = "SELECT
-            t.id_tanaman,
-            t.id_jenis,
->>>>>>> 44837d641d17d3c8d658261ad971e8909aee74af
             t.nama_tanaman,
             t.lokasi,
-<<<<<<< HEAD
             jp.nama_perawatan AS jenis_perawatan,
             cp.keterangan
         FROM catatan_perawatan cp
         LEFT JOIN tanaman t ON cp.id_tanaman = t.id_tanaman
         LEFT JOIN jenis_perawatan jp ON cp.id_perawatan = jp.id_perawatan
         ORDER BY cp.tanggal DESC, cp.id_catatan DESC";
-=======
-            t.kondisi,
-            jt.nama_jenis AS jenis_tanaman,
-            jp.nama_perawatan AS jenis_perawatan,
-            cp.keterangan
-        FROM tanaman t
-        JOIN jenis_tanaman jt ON t.id_jenis = jt.id_jenis
-        LEFT JOIN catatan_perawatan cp ON t.id_tanaman = cp.id_tanaman
-        LEFT JOIN jenis_perawatan jp ON cp.id_perawatan = jp.id_perawatan
-        ORDER BY t.id_tanaman ASC";
->>>>>>> 44837d641d17d3c8d658261ad971e8909aee74af
 $hasil = mysqli_query($koneksi, $sql);
 ?>
 <!DOCTYPE html>
@@ -269,11 +250,7 @@ $hasil = mysqli_query($koneksi, $sql);
                                         <td><?php echo htmlspecialchars($row['nama_tanaman'] ?? '-'); ?></td>
                                         <td><?php echo htmlspecialchars($row['lokasi']); ?></td>
                                         <td><?php echo htmlspecialchars($row['jenis_perawatan'] ?? '-'); ?></td>
-<<<<<<< HEAD
                                         <td><?php echo htmlspecialchars($row['keterangan'] ?? '-'); ?></td> 
-=======
-                                        <td><?php echo htmlspecialchars($row['keterangan'] ?? '-'); ?></td>
->>>>>>> 44837d641d17d3c8d658261ad971e8909aee74af
                                     </tr>
                                 <?php endwhile; ?>
                             </tbody>
