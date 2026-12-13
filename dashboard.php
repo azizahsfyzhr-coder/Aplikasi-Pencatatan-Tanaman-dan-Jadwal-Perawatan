@@ -20,11 +20,16 @@ $sql = "SELECT
             t.tanggal_mulai,
             t.lokasi,
             t.kondisi,
+            jp.nama_perawatan,
+            cp.keterangan,
             jt.nama_jenis AS jenis_tanaman
         FROM tanaman t
         JOIN jenis_tanaman jt ON t.id_jenis = jt.id_jenis
+        LEFT JOIN catatan_perawatan cp ON t.id_tanaman = cp.id_tanaman
+        LEFT JOIN jenis_perawatan jp ON cp.id_perawatan = jp.id_perawatan
         ORDER BY t.id_tanaman ASC";
 $hasil = mysqli_query($koneksi, $sql);
+
 ?>
 
 <!DOCTYPE html>
@@ -206,8 +211,8 @@ $hasil = mysqli_query($koneksi, $sql);
                                             <td><?php echo htmlspecialchars($row['tanggal_mulai']); ?></td>
                                             <td><?php echo htmlspecialchars($row['jenis_tanaman']); ?></td>
                                             <td><?php echo htmlspecialchars($row['nama_tanaman']); ?></td>
-                                            <td>-</td>
-                                            <td>-</td>
+                                            <td><?php echo htmlspecialchars($row['nama_perawatan'] ?? '-'); ?></td>
+                                            <td><?php echo htmlspecialchars($row['keterangan'] ?? '-'); ?></td>
                                         </tr>
                                     <?php endwhile; ?>
                                 </tbody>
