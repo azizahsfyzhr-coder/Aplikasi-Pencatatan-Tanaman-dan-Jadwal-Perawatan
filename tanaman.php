@@ -1,4 +1,5 @@
 <?php
+// Start the session
 session_start();
 if (isset($_SESSION['username'])) {
     header("Location: login.php");
@@ -7,7 +8,7 @@ if (isset($_SESSION['username'])) {
 require_once "koneksi.php";
 
 $pesan = "";
-
+// Proses penyimpanan data tanaman baru
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["simpan_tanaman"])) {
     $id_jenis      = (int)($_POST["id_jenis"] ?? 0);
     $nama_tanaman  = trim($_POST["nama_tanaman"] ?? "");
@@ -15,6 +16,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["simpan_tanaman"])) {
     $tanggal_mulai = $_POST["tanggal_mulai"] ?? "";
     $kondisi       = "Baik"; // default sesuai struktur tabel tanaman
 
+    // Validasi input sebelum menyimpan ke database
     if ($id_jenis > 0 && $nama_tanaman !== "" && $lokasi !== "" && $tanggal_mulai !== "") {
         $stmt = mysqli_prepare(
             $koneksi,
@@ -33,6 +35,48 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["simpan_tanaman"])) {
         $pesan = "Pastikan Nama Tanaman, Jenis Tanaman, Lokasi, dan Tanggal Tanam sudah terisi.";
     }
 }
+
+// Ambil daftar jenis tanaman dari tabel jenis_tanaman
+$daftar_jenis = [];
+$q_jenis = mysqli_query($koneksi, "SELECT id_jenis, nama_jenis FROM jenis_tanaman ORDER BY id_jenis ASC");
+while ($row_jenis = mysqli_fetch_assoc($q_jenis)) {
+    $daftar_jenis[] = $row_jenis;
+}
+
+// Ambil parameter filter dari URL
+$jenis = trim($_GET['jenis'] ?? '');
+if ($jenis !== '' && $jenis !== 'semua') {
+    $jenis_safe = mysqli_real_escape_string($koneksi, $jenis);
+    $where[] = "t.id_jenis = '$jenis_safe'";
+}
+
+
+// Ambil parameter filter dari URL
+$cari  = trim($_GET['cari'] ?? '');
+$jenis = trim($_GET['jenis'] ?? '');
+$lokasi = trim($_GET['lokasi'] ?? '');
+
+// Bangun kondisi WHERE berdasarkan filter
+$where = [];
+// Filter berdasarkan pencarian nama tanaman
+if ($cari !== '') {
+    $cari_safe = mysqli_real_escape_string($koneksi, $cari);
+    $where[] = "t.nama_tanaman LIKE '%$cari_safe%'";
+}
+
+if ($jenis !== '' && $jenis !== 'semua') {
+    $jenis_safe = mysqli_real_escape_string($koneksi, $jenis);
+    $where[] = "t.id_jenis = '$jenis_safe'";
+}
+
+if ($lokasi !== '' && $lokasi !== 'semua') {
+    $lokasi_safe = mysqli_real_escape_string($koneksi, $lokasi);
+    $where[] = "t.lokasi LIKE '%$lokasi_safe%'";
+}
+
+$sql_where = count($where) > 0 ? ' WHERE ' . implode(' AND ', $where) : '';
+
+// Ambil daftar jenis tanaman dari tabel jenis_tanaman
 $sql = "SELECT
             t.id_tanaman,
     t.id_jenis,
@@ -43,8 +87,18 @@ $sql = "SELECT
             jt.nama_jenis AS 'jenis_tanaman'
         FROM tanaman t
         JOIN jenis_tanaman jt ON t.id_jenis = jt.id_jenis
+        $sql_where
         ORDER BY t.id_tanaman ASC";
 $hasil = mysqli_query($koneksi, $sql);
+
+// Ambil daftar lokasi unik dari tabel tanaman
+
+$daftar_lokasi = [];
+$q_lokasi = mysqli_query($koneksi, "SELECT DISTINCT lokasi FROM tanaman WHERE lokasi IS NOT NULL AND lokasi != '' ORDER BY lokasi ASC");
+while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
+    $daftar_lokasi[] = $row_lokasi['lokasi'];
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -187,28 +241,43 @@ $hasil = mysqli_query($koneksi, $sql);
                             <span class="input-group-text bg-white border-none">
                                 <i class="fas fa-search text-secondary" style=" color: #888;"></i>
                             </span>
-                            <input type="text" class="form-control" placeholder="Cari Nama Tanaman">
+                            <form method="GET">
+                                <input type="text" class="form-control" placeholder="Cari Nama Tanaman" name="cari">
+
                         </div>
                         <!-- Filter Jenis Tanaman dan Lokasi -->
                         <div class="d-flex align-items-center gap-2">
                             <label class="mb-0 text-nowrap">Jenis Tanaman</label>
-                            <select class="form-select mx-auto"
-                                style="width: 150px; height: 40px; border-radius: 10px;">
-                                <option value="">Semua</option>
-                                <option value="1">Bunga</option>
-                                <option value="2">Buah</option>
-                                <option value="3">Sayuran</option>
+                            <? $jenis = $_GET['jenis'] ?? 'semua'; ?>
+                            <select name="jenis" class="form-select">
+                                <option value="semua" <?php echo ($jenis === 'semua' || $jenis === '') ? 'selected' : ''; ?>>Semua</option>
+                                <?php foreach ($daftar_jenis as $j): ?>
+                                    <option
+                                        value="<?php echo htmlspecialchars($j['id_jenis']); ?>"
+                                        <?php echo ((string)$jenis === (string)$j['id_jenis']) ? 'selected' : ''; ?>>
+                                        <?php echo htmlspecialchars($j['nama_jenis']); ?>
+                                    </option>
+                                <?php endforeach; ?>
                             </select>
                         </div>
                         <div class="d-flex align-items-center gap-2">
-                            <label class="mb-0 text-nowrap">Pilih Lokasi</label>
-                            <select class="form-select mx-auto"
-                                style="width: 150px; height: 40px; border-radius: 10px;">
-                                <option value="">Semua</option>
-                                <option value="1">Kebun Belakang</option>
-                                <option value="2">Teras depan</option>
-                                <option value="3">Balkon</option>
-                            </select>
+                            <label for="filterLokasi" class="form-label mb-0"> Pilih Lokasi</label>
+                            <input class="form-control mx-auto"
+                                style="width: 150px; height: 40px; border-radius: 10px;"
+                                type="text"
+                                id="filterLokasi"
+                                name="lokasi"
+                                list="opsiLokasi"
+                                class="form-control"
+                                placeholder="Ketik atau pilih lokasi..."
+                                value="<?php echo htmlspecialchars($_GET['lokasi'] ?? ''); ?>">
+
+                            <datalist id="opsiLokasi">
+                                <?php foreach ($daftar_lokasi as $lok): ?>
+                                    <option value="<?php echo htmlspecialchars($lok); ?>"></option>
+                                <?php endforeach; ?>
+                            </datalist>
+                            </form>
                         </div>
                         <!-- Tombol Filter tambah tanaman  -->
                         <div class="input-tanaman ms-auto" style="margin-top: -100px;">
@@ -343,7 +412,7 @@ $hasil = mysqli_query($koneksi, $sql);
     <div class="modal fade" id="editDataModal" tabindex="-1" aria-labelledby="editDataLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
-                <div class="modal-header"  style=" background-color: #C8E6C9;">
+                <div class="modal-header" style=" background-color: #C8E6C9;">
                     <h5 class="modal-title" id="editDataLabel">Edit Data Tanaman</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
