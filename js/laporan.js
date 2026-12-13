@@ -1,157 +1,157 @@
-
-// FILTER LAPORAN
-
 const filterTanaman = document.getElementById("filterTanaman");
 const filterLokasi = document.getElementById("filterLokasi");
 const filterPerawatan = document.getElementById("filterPerawatan");
-
 const tanggalMulai = document.getElementById("tanggalMulai");
 const tanggalAkhir = document.getElementById("tanggalAkhir");
+const searchLaporan = document.getElementById("searchLaporan");
 
-
-// KONVERSI TANGGAL
+const grafikCanvas = document.getElementById("grafikLaporan");
+let chartLaporan = null;
 
 function konversiTanggal(tanggal) {
-    const [hari, bulan, tahun] = tanggal.split("/");
-    return `${tahun}-${bulan}-${hari}`;
+    const bagian = tanggal.split("/");
+    return `${bagian.at(2)}-${bagian.at(1)}-${bagian.at(0)}`;
 }
-
-
-// FILTER DATA
 
 function filterLaporan() {
-
     const rows = document.querySelectorAll("#reportTable tr");
+    const keyword = searchLaporan ? searchLaporan.value.toLowerCase().trim() : "";
 
     rows.forEach(row => {
+        if (row.id === "emptyReportRow") return;
 
-        const tanggal = konversiTanggal(
-            row.cells[0].textContent.trim()
-        );
+        const tanggal = konversiTanggal(row.cells.item(0).textContent.trim());
+        const tanaman = row.cells.item(1).textContent.trim();
+        const perawatan = row.cells.item(3).textContent.trim();
+        const lokasi = row.dataset.lokasi || "";
+        const textBaris = row.textContent.toLowerCase();
 
-        const tanaman = row.cells[1].textContent.trim();
-        const perawatan = row.cells[3].textContent.trim();
-        const lokasi = row.dataset.lokasi;
+        const cocokTanaman = !filterTanaman.value || tanaman === filterTanaman.value;
+        const cocokLokasi = !filterLokasi.value || lokasi === filterLokasi.value;
+        const cocokPerawatan = !filterPerawatan.value || perawatan === filterPerawatan.value;
+        const cocokTanggal = (!tanggalMulai.value || tanggal >= tanggalMulai.value) &&
+                             (!tanggalAkhir.value || tanggal <= tanggalAkhir.value);
+        const cocokSearch = !keyword || textBaris.includes(keyword);
 
-        const cocokTanaman =
-            !filterTanaman.value ||
-            tanaman === filterTanaman.value;
-
-        const cocokLokasi =
-            !filterLokasi.value ||
-            lokasi === filterLokasi.value;
-
-        const cocokPerawatan =
-            !filterPerawatan.value ||
-            perawatan === filterPerawatan.value;
-
-        const cocokTanggal =
-            (!tanggalMulai.value || tanggal >= tanggalMulai.value) &&
-            (!tanggalAkhir.value || tanggal <= tanggalAkhir.value);
-
-        row.style.display =
-            cocokTanaman &&
-            cocokLokasi &&
-            cocokPerawatan &&
-            cocokTanggal ? "" : "none";
-
+        row.style.display = (cocokTanaman && cocokLokasi && cocokPerawatan && cocokTanggal && cocokSearch) ? "" : "none";
     });
 
-    updateRingkasan();
+    updateRingkasanDanGrafik();
 }
 
-
-// UPDATE TOTAL
-
-function updateRingkasan() {
-
-    const rows = [
-        ...document.querySelectorAll("#reportTable tr")
-    ].filter(row => row.style.display !== "none");
+function updateRingkasanDanGrafik() {
+    const rows = Array.from(document.querySelectorAll("#reportTable tr")).filter(
+        row => row.id !== "emptyReportRow" && row.style.display !== "none"
+    );
 
     let selesai = 0;
     let belum = 0;
+    const grupData = {};
 
     rows.forEach(row => {
+        const tgl = row.cells.item(0).textContent.trim();
+        const namaTanaman = row.cells.item(2).textContent.trim();
+        const label = `${tgl} (${namaTanaman})`;
 
-        if (row.querySelector(".status").classList.contains("selesai")) {
-            selesai++;
-        } else {
-            belum++;
+        if (!grupData[label]) {
+            grupData[label] = { selesai: 0, belum: 0 };
         }
 
+        const statusEl = row.querySelector(".status");
+        if (statusEl && statusEl.classList.contains("selesai")) {
+            selesai++;
+            grupData[label].selesai++;
+        } else {
+            belum++;
+            grupData[label].belum++;
+        }
     });
 
     document.getElementById("totalPerawatan").textContent = rows.length;
     document.getElementById("totalSelesai").textContent = selesai;
     document.getElementById("totalBelum").textContent = belum;
-}
 
+    if (grafikCanvas && typeof Chart !== "undefined") {
+        const labels = Object.keys(grupData);
+        const dataSelesai = labels.map(key => grupData[key].selesai);
+        const dataBelum = labels.map(key => grupData[key].belum);
 
-// HAPUS DATA
+        if (chartLaporan) {
+            chartLaporan.destroy();
+        }
 
-function hapusData(button) {
-
-    if (confirm("Apakah Anda yakin ingin menghapus data ini?")) {
-
-        button.closest("tr").remove();
-
-        updateRingkasan();
-
+        chartLaporan = new Chart(grafikCanvas, {
+            type: "bar",
+            data: {
+                labels: labels.length ? labels : Array.of("Belum ada data"),
+                datasets: [
+                    {
+                        label: "Selesai",
+                        data: labels.length ? dataSelesai : Array.of(0),
+                        backgroundColor: "rgba(75, 160, 145, 0.7)",
+                        borderColor: "rgb(75, 160, 145)",
+                        borderWidth: 1,
+                        barPercentage: 0.45
+                    },
+                    {
+                        label: "Belum Selesai",
+                        data: labels.length ? dataBelum : Array.of(0),
+                        backgroundColor: "rgba(230, 120, 120, 0.7)",
+                        borderColor: "rgb(230, 120, 120)",
+                        borderWidth: 1,
+                        barPercentage: 0.45
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: "top",
+                        align: "end"
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1
+                        }
+                    }
+                }
+            }
+        });
     }
-
 }
 
-
-// EDIT DATA
+const editModalEl = document.getElementById("editLaporanModal");
+const editModal = editModalEl ? new bootstrap.Modal(editModalEl) : null;
 
 function editData(button) {
+    document.getElementById("editIdCatatan").value = button.getAttribute("data-id");
+    document.getElementById("editKeterangan").value = button.getAttribute("data-keterangan");
+    document.getElementById("editStatus").value = button.getAttribute("data-status");
 
-    const row = button.closest("tr");
-
-    const keterangan = prompt(
-        "Masukkan keterangan baru:",
-        row.cells[4].textContent
-    );
-
-    if (keterangan !== null && keterangan.trim() !== "") {
-
-        row.cells[4].textContent = keterangan;
-
+    if (editModal) {
+        editModal.show();
     }
-
 }
-
-
-// EVENT FILTER
 
 filterTanaman.addEventListener("change", filterLaporan);
 filterLokasi.addEventListener("change", filterLaporan);
 filterPerawatan.addEventListener("change", filterLaporan);
-
 tanggalMulai.addEventListener("change", filterLaporan);
 tanggalAkhir.addEventListener("change", filterLaporan);
 
+if (searchLaporan) {
+    searchLaporan.addEventListener("input", filterLaporan);
+}
 
-// MENU AKTIF SESUAI HALAMAN
-
-const halaman = window.location.pathname
-    .split("/")
-    .pop()
-    .toLowerCase();
-
+const halaman = window.location.pathname.split("/").pop().toLowerCase();
 document.querySelectorAll(".sidebar a").forEach(link => {
-
-    const tujuan = link.getAttribute("href")
-        .split("/")
-        .pop()
-        .toLowerCase();
-
+    const tujuan = link.getAttribute("href").split("/").pop().toLowerCase();
     link.classList.toggle("active", tujuan === halaman);
-
 });
 
-
-// TAMPILAN AWAL
-
-updateRingkasan();
+updateRingkasanDanGrafik();

@@ -116,7 +116,7 @@ $hasil = mysqli_query($koneksi, $sql);
                 <div class="d-flex align-items-center">
                     <a class="fas fa-user-circle me-1 text-decoration-none" href="#"
                         style="font-size: 1.5rem; color: #888;"></a>
-                    <p class="ms-1 me-2" style="margin: 0; font-size: 14px; color: black;">Nama Pengguna</p>
+                   <p class="ms-1 me-2" style="margin: 0; font-size: 14px; color: black;"><?= htmlspecialchars($_SESSION['username']); ?></p>
                 </div>
 
                 <!-- notification and settings icons -->

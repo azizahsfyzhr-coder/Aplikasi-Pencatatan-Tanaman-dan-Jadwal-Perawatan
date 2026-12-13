@@ -6,17 +6,16 @@ if (!isset($_SESSION['username'])) {
 }
 require_once "koneksi.php";
 
-$sql = "SELECT
-            t.id_tanaman,
-            t.id_jenis,
+$sql = "SELECT 
+            cp.tanggal,
             t.nama_tanaman,
-            t.tanggal_mulai AS tanggal,
             t.lokasi,
-            t.kondisi,
-            jt.nama_jenis AS jenis_tanaman
-        FROM tanaman t
-        JOIN jenis_tanaman jt ON t.id_jenis = jt.id_jenis
-        ORDER BY t.id_tanaman ASC";
+            jp.nama_perawatan AS jenis_perawatan,
+            cp.keterangan
+        FROM catatan_perawatan cp
+        LEFT JOIN tanaman t ON cp.id_tanaman = t.id_tanaman
+        LEFT JOIN jenis_perawatan jp ON cp.id_perawatan = jp.id_perawatan
+        ORDER BY cp.tanggal DESC, cp.id_catatan DESC";
 $hasil = mysqli_query($koneksi, $sql);
 ?>
 <!DOCTYPE html>
@@ -105,7 +104,8 @@ $hasil = mysqli_query($koneksi, $sql);
                 <div class="d-flex align-items-center">
                     <a class="fas fa-user-circle me-1 text-decoration-none" href="#"
                         style="font-size: 1.5rem; color: #888;"></a>
-                    <p class="ms-1 me-2" style="margin: 0; font-size: 14px; color: black;">Nama Pengguna</p>
+                    <p class="ms-1 me-2" style="margin: 0; font-size: 14px; color: black;"><?= htmlspecialchars($_SESSION['username']); ?>
+</p>
                 </div>
                 <div class="icon-bell">
                     <a class="fas fa-bell text-decoration-none" href="#" style="font-size: 1.5rem; color: white;"></a>
@@ -200,8 +200,8 @@ $hasil = mysqli_query($koneksi, $sql);
                                         <td><?php echo htmlspecialchars($row['tanggal']); ?></td>
                                         <td><?php echo htmlspecialchars($row['nama_tanaman']); ?></td>
                                         <td><?php echo htmlspecialchars($row['lokasi']); ?></td>
-                                        <td><?php echo htmlspecialchars($row['jenis_perawatan']); ?></td>
-                                        <td><?php echo htmlspecialchars($row['keterangan']); ?></td>
+                                        <td><?php echo htmlspecialchars($row['jenis_perawatan'] ?? '-'); ?></td>
+                                        <td><?php echo htmlspecialchars($row['keterangan'] ?? '-'); ?></td> 
                                     </tr>
                                 <?php endwhile; ?>
                             </tbody>
