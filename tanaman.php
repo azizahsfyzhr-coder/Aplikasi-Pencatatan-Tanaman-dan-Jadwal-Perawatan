@@ -43,36 +43,8 @@ while ($row_jenis = mysqli_fetch_assoc($q_jenis)) {
     $daftar_jenis[] = $row_jenis;
 }
 
-// Ambil parameter filter dari URL
-$jenis = trim($_GET['jenis'] ?? '');
-if ($jenis !== '' && $jenis !== 'semua') {
-    $jenis_safe = mysqli_real_escape_string($koneksi, $jenis);
-    $where[] = "t.id_jenis = '$jenis_safe'";
-}
-
-
-// Ambil parameter filter dari URL
-$cari  = trim($_GET['cari'] ?? '');
-$jenis = trim($_GET['jenis'] ?? '');
-$lokasi = trim($_GET['lokasi'] ?? '');
-
 // Bangun kondisi WHERE berdasarkan filter
 $where = [];
-// Filter berdasarkan pencarian nama tanaman
-if ($cari !== '') {
-    $cari_safe = mysqli_real_escape_string($koneksi, $cari);
-    $where[] = "t.nama_tanaman LIKE '%$cari_safe%'";
-}
-
-if ($jenis !== '' && $jenis !== 'semua') {
-    $jenis_safe = mysqli_real_escape_string($koneksi, $jenis);
-    $where[] = "t.id_jenis = '$jenis_safe'";
-}
-
-if ($lokasi !== '' && $lokasi !== 'semua') {
-    $lokasi_safe = mysqli_real_escape_string($koneksi, $lokasi);
-    $where[] = "t.lokasi LIKE '%$lokasi_safe%'";
-}
 
 $sql_where = count($where) > 0 ? ' WHERE ' . implode(' AND ', $where) : '';
 
@@ -183,17 +155,63 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
                 </span>
                 <input id="searchTanaman" type="text" class="form-control" placeholder="Cari tanaman, Perawatan, atau Lainnya...">
             </div>
+
+            <!-- user icon and name -->
             <div class="d-flex align-items-center gap-3">
                 <div class="d-flex align-items-center">
                     <a class="fas fa-user-circle me-1 text-decoration-none" href="#"
                         style="font-size: 1.5rem; color: #888;"></a>
                     <p class="ms-1 me-2" style="margin: 0; font-size: 14px; color: black;">Nama Pengguna</p>
                 </div>
+
+                <!-- notification and settings icons -->
                 <div class="icon-bell">
-                    <a class="fas fa-bell text-decoration-none" href="#" style="font-size: 1.5rem; color: white;"></a>
+                    <a
+                        id="bellIcon"
+                        class="fas fa-bell text-decoration-none"
+                        href="#"
+                        aria-expanded="false"
+                        aria-controls="notificationDropdown"
+                        style="font-size: 1.5rem; color: white;"></a>
+
+                    <div
+                        id="notificationDropdown"
+                        class="card shadow-sm p-3"
+                        style="display: none; position: absolute; right: 10px; top: 60px; width: 300px; z-index: 1000;">
+                        <h6 class="fw-bold">Notifikasi</h6>
+                        <ul class="list-unstyled mb-0">
+                            <li class="border-bottom py-2">
+                                <a href="#" class="text-decoration-none text-dark">Cek tanaman yg butuh perhatian</a>
+                            </li>
+                            <li class="border-bottom py-2">
+                                <a href="#" class="text-decoration-none text-dark">Lihat jadwal perawatan terbaru</a>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
                 <div class="icon-pengaturan">
-                    <a class="fas fa-cog text-decoration-none" href="#" style="font-size: 1.5rem; color: #888;"></a>
+                    <a
+                        id="settingsIcon"
+                        class="fas fa-cog text-decoration-none"
+                        href="#"
+                        aria-expanded="false"
+                        aria-controls="settingsDropdown"
+                        style="font-size: 1.5rem; color: #888;"></a>
+
+                    <div
+                        id="settingsDropdown"
+                        class="card shadow-sm p-3"
+                        style="display: none; position: absolute; right: 10px; top: 60px; width: 300px; z-index: 1000;">
+                        <h6 class="fw-bold">Pengaturan</h6>
+                        <ul class="list-unstyled mb-0">
+                            <li class="border-bottom py-2">
+                                <a href="#" class="text-decoration-none text-dark">Profil</a>
+                            </li>
+                            <li class="border-bottom py-2">
+                                <a href="#" class="text-decoration-none text-dark">Pengaturan Akun</a>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
@@ -241,20 +259,16 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
                             <span class="input-group-text bg-white border-none">
                                 <i class="fas fa-search text-secondary" style=" color: #888;"></i>
                             </span>
-                            <form method="GET">
-                                <input type="text" class="form-control" placeholder="Cari Nama Tanaman" name="cari">
-
+                            <input id="filterNamaTanaman" type="text" class="form-control"
+                                placeholder="Cari Nama Tanaman">
                         </div>
                         <!-- Filter Jenis Tanaman dan Lokasi -->
                         <div class="d-flex align-items-center gap-2">
                             <label class="mb-0 text-nowrap">Jenis Tanaman</label>
-                            <? $jenis = $_GET['jenis'] ?? 'semua'; ?>
-                            <select name="jenis" class="form-select">
-                                <option value="semua" <?php echo ($jenis === 'semua' || $jenis === '') ? 'selected' : ''; ?>>Semua</option>
+                            <select id="filterJenisTanaman" name="jenis" class="form-select">
+                                <option value="semua" selected>Semua</option>
                                 <?php foreach ($daftar_jenis as $j): ?>
-                                    <option
-                                        value="<?php echo htmlspecialchars($j['id_jenis']); ?>"
-                                        <?php echo ((string)$jenis === (string)$j['id_jenis']) ? 'selected' : ''; ?>>
+                                    <option value="<?php echo htmlspecialchars($j['id_jenis']); ?>">
                                         <?php echo htmlspecialchars($j['nama_jenis']); ?>
                                     </option>
                                 <?php endforeach; ?>
@@ -262,22 +276,19 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
                         </div>
                         <div class="d-flex align-items-center gap-2">
                             <label for="filterLokasi" class="form-label mb-0"> Pilih Lokasi</label>
-                            <input class="form-control mx-auto"
+                            <input id="filterLokasi" class="form-control mx-auto"
                                 style="width: 150px; height: 40px; border-radius: 10px;"
                                 type="text"
-                                id="filterLokasi"
                                 name="lokasi"
                                 list="opsiLokasi"
                                 class="form-control"
-                                placeholder="Ketik atau pilih lokasi..."
-                                value="<?php echo htmlspecialchars($_GET['lokasi'] ?? ''); ?>">
+                                placeholder="Ketik atau pilih lokasi...">
 
                             <datalist id="opsiLokasi">
                                 <?php foreach ($daftar_lokasi as $lok): ?>
                                     <option value="<?php echo htmlspecialchars($lok); ?>"></option>
                                 <?php endforeach; ?>
                             </datalist>
-                            </form>
                         </div>
                         <!-- Tombol Filter tambah tanaman  -->
                         <div class="input-tanaman ms-auto" style="margin-top: -100px;">
@@ -291,7 +302,7 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
                     <!-- Tabel Daftar Tanaman -->
                     <div class="table mt-3">
                         <div class="table-responsive mt-3">
-                            <table class="table table-striped table-bordered align-middle">
+                            <table id="tabelTanaman" class="table table-striped table-bordered align-middle">
                                 <thead class="table-light text-center">
                                     <tr>
                                         <th scope="col">NO</th>
@@ -461,6 +472,8 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
         </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Script untuk menampilkan modal edit dengan data yang sesuai -->
+    <script src="js/tanaman.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const editButtons = document.querySelectorAll('.edit-button');
