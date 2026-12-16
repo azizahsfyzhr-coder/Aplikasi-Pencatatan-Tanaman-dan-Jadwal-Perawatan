@@ -37,6 +37,44 @@ if ($row = mysqli_fetch_assoc($result)) {
     $total_tanaman_butuh_perhatian_baru = $row['total_butuh_perhatian_baru'];
 }
 
+$aktivitas_tanaman_per_bulan = array_fill(1, 12, 0);
+$aktivitas_perawatan_per_bulan = array_fill(1, 12, 0);
+$grafik_error = false;
+
+$result_grafik_tanaman = mysqli_query(
+    $koneksi,
+    "SELECT MONTH(tanggal_mulai) AS bulan, COUNT(*) AS total
+     FROM tanaman
+     WHERE YEAR(tanggal_mulai) = YEAR(CURDATE())
+     GROUP BY MONTH(tanggal_mulai)"
+);
+
+if ($result_grafik_tanaman === false) {
+    error_log('Dashboard plant chart query failed: ' . mysqli_error($koneksi));
+    $grafik_error = true;
+} else {
+    while ($row = mysqli_fetch_assoc($result_grafik_tanaman)) {
+        $aktivitas_tanaman_per_bulan[(int) $row['bulan']] = (int) $row['total'];
+    }
+}
+
+$result_grafik_perawatan = mysqli_query(
+    $koneksi,
+    "SELECT MONTH(tanggal) AS bulan, COUNT(*) AS total
+     FROM catatan_perawatan
+     WHERE YEAR(tanggal) = YEAR(CURDATE())
+     GROUP BY MONTH(tanggal)"
+);
+
+if ($result_grafik_perawatan === false) {
+    error_log('Dashboard care chart query failed: ' . mysqli_error($koneksi));
+    $grafik_error = true;
+} else {
+    while ($row = mysqli_fetch_assoc($result_grafik_perawatan)) {
+        $aktivitas_perawatan_per_bulan[(int) $row['bulan']] = (int) $row['total'];
+    }
+}
+
 $sql = "SELECT
             t.id_tanaman,
             t.id_jenis,
@@ -208,7 +246,11 @@ $hasil = mysqli_query($koneksi, $sql);
                     style="border: 2px solid #c8e6c9 !important; background-color: #ffffff;">
                     <h5 class="fw-bold">Grafik Aktivitas Tanaman</h5>
                     <div style="position: relative; height: 300px; width: 100%;">
-                        <canvas id="grafikAktivitas"></canvas>
+                        <?php if ($grafik_error): ?>
+                            <p class="text-danger">Grafik gagal dimuat. Silakan coba lagi nanti.</p>
+                        <?php else: ?>
+                            <canvas id="grafikAktivitas"></canvas>
+                        <?php endif; ?>
                     </div>
                     <!---table--->
                     <div class="table">
@@ -252,6 +294,16 @@ $hasil = mysqli_query($koneksi, $sql);
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        window.dashboardGrafikData = <?= json_encode(
+            [
+                'jumlahBulan' => (int) date('n'),
+                'penambahan' => array_values($aktivitas_tanaman_per_bulan),
+                'perawatan' => array_values($aktivitas_perawatan_per_bulan),
+            ],
+            JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP
+        ); ?>;
+    </script>
     <script src="js/dashboard.js"></script>
     <?php include 'modal_logout.php'; ?>
 </body>

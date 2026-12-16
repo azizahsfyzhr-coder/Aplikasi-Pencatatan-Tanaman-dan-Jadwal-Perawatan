@@ -2,13 +2,16 @@
 // Grafik aktivitas
 const grafikCanvas = document.getElementById('grafikAktivitas');
 
-if (grafikCanvas && typeof Chart !== 'undefined') {
+if (grafikCanvas && typeof Chart !== 'undefined' && window.dashboardGrafikData) {
     const namaBulan = [
         'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
         'Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des'
     ];
-    const bulanSekarang = new Date().getMonth();
-    const labels = namaBulan.slice(0, bulanSekarang + 1);
+    const labels = namaBulan.slice(0, window.dashboardGrafikData.jumlahBulan);
+    const dataPenambahan = window.dashboardGrafikData.penambahan.slice(0, labels.length);
+    const dataPerawatan = window.dashboardGrafikData.perawatan.slice(0, labels.length);
+    const nilaiMaksimum = Math.max(0, ...dataPenambahan, ...dataPerawatan);
+    const intervalSumbuY = Math.max(1, Math.ceil(nilaiMaksimum / 10));
 
     new Chart(grafikCanvas, {
         type: 'bar',
@@ -17,14 +20,14 @@ if (grafikCanvas && typeof Chart !== 'undefined') {
             datasets: [
                 {
                     label: 'Penambahan',
-                    data: [32, 33, 25, 20, 40, 20, 25, 23, 40],
+                    data: dataPenambahan,
                     backgroundColor: 'rgba(75, 160, 145, 0.6)',
                     borderColor: 'rgb(75, 160, 145)',
                     borderWidth: 1
                 },
                 {
                     label: 'Perawatan',
-                    data: [12, 8, 28, 10, 10, 10, 10, 10, 10],
+                    data: dataPerawatan,
                     backgroundColor: 'rgba(230, 120, 120, 0.6)',
                     borderColor: 'rgb(230, 120, 120)',
                     borderWidth: 1
@@ -45,7 +48,10 @@ if (grafikCanvas && typeof Chart !== 'undefined') {
 
             scales: {
                 y: {
-                    beginAtZero: true
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: intervalSumbuY
+                    }
                 }
             }
         }
