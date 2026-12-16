@@ -56,6 +56,49 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
+    <style>
+      body {
+        /* Gradasi soft hijau pastel ke kuning lembut dengan cahaya hangat di sudut */
+        background-color: #f3f7e8;
+        background-image: 
+          radial-gradient(at 12% 18%, rgba(165, 214, 167, 0.55) 0px, transparent 55%),
+          radial-gradient(at 88% 15%, rgba(255, 245, 157, 0.75) 0px, transparent 55%),
+          radial-gradient(at 82% 88%, rgba(255, 236, 179, 0.65) 0px, transparent 55%),
+          radial-gradient(at 15% 85%, rgba(200, 230, 201, 0.6) 0px, transparent 55%),
+          linear-gradient(135deg, #dff0df 0%, #f1f7e1 50%, #fdf3cf 100%);
+        min-height: 100vh;
+      }
+
+      /* Navbar krem lembut menyatu dengan gradasi */
+      .navbar {
+        background: rgba(232, 224, 209, 0.8) !important;
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+      }
+
+      /* Kartu form putih bersih dengan sentuhan garis gradasi hijau-kuning di atas */
+      .register-card, .container form {
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(12px);
+        padding: 40px 42px;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        border-top: 6px solid #7cb342;
+        box-shadow: 
+          0 18px 40px rgba(104, 159, 56, 0.12),
+          0 4px 12px rgba(251, 192, 45, 0.08);
+      }
+
+      /* Efek halus saat kolom input diklik */
+      .form-control:focus {
+        border-color: #7cb342;
+        box-shadow: 0 0 0 4px rgba(124, 179, 66, 0.15);
+      }
+
+      
+    </style>
+
+
 </head>
 
 <body>
@@ -125,18 +168,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             </div>
             <!---syarat dan ketentuan--->
             <div class="terms-group">
-                <div class="d-flex mb-3">
-                    <input type="checkbox" id="terms" name="terms" required>
-                    <div class="checkmark">
-                        <label for="terms">Saya setuju dengan <a href="#" class="text-dark">syarat dan ketentuan</a>
-                            serta <a href="#" class="text-dark">kebijakan
-                                privasi</a> yang berlaku.</label>
-                        <div class="error-message" id="termsError">Anda harus menyetujui syarat dan ketentuan serta
-                            kebijakan
-                            privasi
-                        </div>
-                    </div>
-                </div>
                 <button type="submit" class="btn-daftar" id="registerButton">Daftar</button>
                 <div class="d-flex align-items-center my-3">
                     <div class="flex-grow-1 border-bottom border-dark"></div>
