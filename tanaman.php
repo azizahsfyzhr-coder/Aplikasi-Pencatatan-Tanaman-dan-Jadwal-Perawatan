@@ -392,11 +392,13 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
 
                         <div class="mb-3">
                             <label class="form-label fw-bold">Jenis Tanaman *</label>
-                            <select class="form-select" name="id_jenis">
+                            <select class="form-select" name="id_jenis" required>
                                 <option value="" selected disabled>-- Pilih Jenis Tanaman --</option>
-                                <option value="1">Bunga</option>
-                                <option value="2">Buah</option>
-                                <option value="3">Sayuran</option>
+                                <?php foreach ($daftar_jenis as $jenis): ?>
+                                    <option value="<?php echo htmlspecialchars((string)$jenis['id_jenis'], ENT_QUOTES, 'UTF-8'); ?>">
+                                        <?php echo htmlspecialchars($jenis['nama_jenis']); ?>
+                                    </option>
+                                <?php endforeach; ?>
                             </select>
                         </div>
 
@@ -451,11 +453,13 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
 
                         <div class="mb-3">
                             <label class="form-label fw-bold">Jenis Tanaman</label>
-                            <select class="form-select" id="edit-id_jenis" name="id_jenis">
+                            <select class="form-select" id="edit-id_jenis" name="id_jenis" required>
                                 <option value="" selected disabled>-- Pilih Jenis Tanaman --</option>
-                                <option value="1">Bunga</option>
-                                <option value="2">Buah</option>
-                                <option value="3">Sayuran</option>
+                                <?php foreach ($daftar_jenis as $jenis): ?>
+                                    <option value="<?php echo htmlspecialchars((string)$jenis['id_jenis'], ENT_QUOTES, 'UTF-8'); ?>">
+                                        <?php echo htmlspecialchars($jenis['nama_jenis']); ?>
+                                    </option>
+                                <?php endforeach; ?>
                             </select>
                         </div>
 
