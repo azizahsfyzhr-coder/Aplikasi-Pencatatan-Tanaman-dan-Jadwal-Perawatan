@@ -162,58 +162,7 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
                 <div class="d-flex align-items-center">
                     <a class="fas fa-user-circle me-1 text-decoration-none" href="#"
                         style="font-size: 1.5rem; color: #888;"></a>
-                    <p class="ms-1 me-2" style="margin: 0; font-size: 14px; color: black;"><?= htmlspecialchars($_SESSION['username']); ?>
-</p>
-                </div>
-
-                <!-- notification and settings icons -->
-                <div class="icon-bell">
-                    <a
-                        id="bellIcon"
-                        class="fas fa-bell text-decoration-none"
-                        href="#"
-                        aria-expanded="false"
-                        aria-controls="notificationDropdown"
-                        style="font-size: 1.5rem; color: white;"></a>
-
-                    <div
-                        id="notificationDropdown"
-                        class="card shadow-sm p-3"
-                        style="display: none; position: absolute; right: 10px; top: 60px; width: 300px; z-index: 1000;">
-                        <h6 class="fw-bold">Notifikasi</h6>
-                        <ul class="list-unstyled mb-0">
-                            <li class="border-bottom py-2">
-                                <a href="#" class="text-decoration-none text-dark">Cek tanaman yg butuh perhatian</a>
-                            </li>
-                            <li class="border-bottom py-2">
-                                <a href="#" class="text-decoration-none text-dark">Lihat jadwal perawatan terbaru</a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="icon-pengaturan">
-                    <a
-                        id="settingsIcon"
-                        class="fas fa-cog text-decoration-none"
-                        href="#"
-                        aria-expanded="false"
-                        aria-controls="settingsDropdown"
-                        style="font-size: 1.5rem; color: #888;"></a>
-
-                    <div
-                        id="settingsDropdown"
-                        class="card shadow-sm p-3"
-                        style="display: none; position: absolute; right: 10px; top: 60px; width: 300px; z-index: 1000;">
-                        <h6 class="fw-bold">Pengaturan</h6>
-                        <ul class="list-unstyled mb-0">
-                            <li class="border-bottom py-2">
-                                <a href="#" class="text-decoration-none text-dark">Profil</a>
-                            </li>
-                            <li class="border-bottom py-2">
-                                <a href="#" class="text-decoration-none text-dark">Pengaturan Akun</a>
-                            </li>
-                        </ul>
-                    </div>
+                    <p class="ms-1 me-2" style="margin: 0; font-size: 14px; color: black;"><?= htmlspecialchars($_SESSION['username']); ?></p>
                 </div>
             </div>
         </div>
