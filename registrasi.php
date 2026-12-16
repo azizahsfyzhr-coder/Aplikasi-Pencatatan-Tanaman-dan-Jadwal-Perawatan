@@ -17,6 +17,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $pesan = "Konfirmasi password tidak sama dengan password.";
     } elseif (!$setuju) {
         $pesan = "Anda harus menyetujui syarat dan ketentuan serta kebijakan privasi.";
+    } elseif (preg_match('/\A[\p{L} ]+\z/u', $nama_lengkap) !== 1) {
+        $pesan = "Nama lengkap hanya boleh berisi huruf dan spasi.";
+    } elseif (preg_match('/\A[A-Za-z0-9]+\z/', $username) !== 1) {
+        $pesan = "Username hanya boleh berisi huruf dan angka.";
     } else {
         // Cek apakah username sudah dipakai
         $cek = mysqli_prepare($koneksi, "SELECT id_user FROM users WHERE username = ?");
@@ -135,17 +139,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <label for="name">Nama Lengkap</label>
                 <div class="input-box">
                     <i class="fas fa-user"></i>
-                    <input type="text" id="name" name="nama_lengkap" placeholder="Masukkan nama lengkap Anda" required>
+                    <input type="text" id="name" name="nama_lengkap" placeholder="Masukkan nama lengkap Anda"
+                        title="Nama hanya boleh berisi huruf dan spasi" required>
                 </div>
-                <div class="error-message" id="nameError">Nama tidak boleh kosong</div>
+                <div class="error-message" id="nameError">Nama hanya boleh berisi huruf dan spasi</div>
             </div>
             <div class="form-group">
                 <label for="username">Username</label>
                 <div class="input-box">
                     <i class="fas fa-user"></i>
-                    <input type="text" id="username" name="username" placeholder="Masukkan username" required>
+                    <input type="text" id="username" name="username" placeholder="Masukkan username"
+                        pattern="[A-Za-z0-9]+" title="Username hanya boleh berisi huruf dan angka" required>
                 </div>
-                <div class="error-message" id="usernameError">Username tidak boleh kosong</div>
+                <div class="error-message" id="usernameError">Username hanya boleh berisi huruf dan angka</div>
             </div>
             <div class="form-group">
                 <label for="email">Password</label>

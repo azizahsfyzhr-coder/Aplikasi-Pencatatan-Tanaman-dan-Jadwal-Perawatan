@@ -6,28 +6,34 @@ include 'koneksi.php';
 $error = "";
 
 if (isset($_POST['login'])) {
-    $username = mysqli_real_escape_string($koneksi, $_POST['username']);
-    $password = $_POST['password'];
+    $username_input = trim($_POST['username'] ?? '');
+    $password = $_POST['password'] ?? '';
 
-    // Mencari data user berdasarkan username di tabel users
-    $query = mysqli_query($koneksi, "SELECT * FROM users WHERE username = '$username'");
+    if (preg_match('/\A[A-Za-z0-9]+\z/', $username_input) !== 1) {
+        $error = "Username hanya boleh berisi huruf dan angka.";
+    } else {
+        $username = mysqli_real_escape_string($koneksi, $username_input);
 
-    if (mysqli_num_rows($query) === 1) {
-        $row = mysqli_fetch_assoc($query);
+        // Mencari data user berdasarkan username di tabel users
+        $query = mysqli_query($koneksi, "SELECT * FROM users WHERE username = '$username'");
 
-        // Mengecek kecocokan password (mendukung password biasa maupun password_hash)
-        if ($password === $row['password'] || password_verify($password, $row['password'])) {
-            $_SESSION['login'] = true;
-            $_SESSION['id_user'] = $row['id_user'] ?? $row['id'] ?? '';
-            $_SESSION['username'] = $row['username'];
-            $_SESSION['nama'] = $row['nama_lengkap'] ?? $row['nama'] ?? $row['username'];
+        if (mysqli_num_rows($query) === 1) {
+            $row = mysqli_fetch_assoc($query);
 
-            header("Location: dashboard.php");
-            exit;
+            // Mengecek kecocokan password (mendukung password biasa maupun password_hash)
+            if ($password === $row['password'] || password_verify($password, $row['password'])) {
+                $_SESSION['login'] = true;
+                $_SESSION['id_user'] = $row['id_user'] ?? $row['id'] ?? '';
+                $_SESSION['username'] = $row['username'];
+                $_SESSION['nama'] = $row['nama_lengkap'] ?? $row['nama'] ?? $row['username'];
+
+                header("Location: dashboard.php");
+                exit;
+            }
         }
-    }
 
-    $error = "Username atau Password salah!";
+        $error = "Username atau Password salah!";
+    }
 }
 ?>
 <!DOCTYPE html>
@@ -123,6 +129,8 @@ if (isset($_POST['login'])) {
                         id="username"
                         name="username"
                         placeholder="Masukkan Username"
+                        pattern="[A-Za-z0-9]+"
+                        title="Username hanya boleh berisi huruf dan angka"
                         required
                     >
                 </div>

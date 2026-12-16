@@ -21,3 +21,21 @@ if (toggleConfirmPassword && confirmPassword) {
     this.classList.toggle('fa-eye-slash');
   });
 }
+
+const registrationForm = document.querySelector('#registrationForm');
+const nameInput = document.querySelector('#name');
+const usernameInput = document.querySelector('#username');
+
+if (registrationForm && nameInput && usernameInput) {
+  const validateName = () => {
+    const name = nameInput.value.trim();
+    nameInput.setCustomValidity(
+      name && !/^[\p{L} ]+$/u.test(name)
+        ? 'Nama hanya boleh berisi huruf dan spasi.'
+        : ''
+    );
+  };
+
+  nameInput.addEventListener('input', validateName);
+  registrationForm.addEventListener('submit', validateName);
+}
