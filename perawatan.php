@@ -111,8 +111,6 @@ $result_jenis_perawatan = mysqli_query($koneksi, "SELECT * FROM jenis_perawatan 
                     <i class="fas fa-user-circle user-icon"></i>
                     <p class="user-name"><?= htmlspecialchars($_SESSION['username']); ?></p>
                 </div>
-                <i class="fas fa-bell bell-icon"></i>
-                <i class="fas fa-cog setting-icon"></i>
             </div>
         </div>
     </nav>

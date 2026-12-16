@@ -101,12 +101,6 @@ $result_laporan = mysqli_query($koneksi, $query_laporan);
                         style="font-size: 1.5rem; color: #888;"></a>
                     <p class="ms-1 me-2" style="margin: 0; font-size: 14px; color: black;"><?= htmlspecialchars($_SESSION['username']); ?></p>
                 </div>
-                <div class="icon-bell">
-                    <a class="fas fa-bell text-decoration-none" href="#" style="font-size: 1.5rem; color: white;"></a>
-                </div>
-                <div class="icon-pengaturan">
-                    <a class="fas fa-cog text-decoration-none" href="#" style="font-size: 1.5rem; color: #888;"></a>
-                </div>
             </div>
         </div>
     </nav>
