@@ -368,7 +368,7 @@ $result_laporan = mysqli_query($koneksi, $query_laporan);
         </div>
     </div>
 
-    <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="js/laporan.js"></script>
     <?php include 'modal_logout.php'; ?>
