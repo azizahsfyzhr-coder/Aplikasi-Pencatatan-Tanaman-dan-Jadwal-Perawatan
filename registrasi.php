@@ -9,18 +9,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $username     = trim($_POST["username"] ?? "");
     $password     = $_POST["password"] ?? "";
     $konfirmasi_password = $_POST["confirmPassword"] ?? "";
-    $setuju = isset($_POST["terms"]);
 
     if ($nama_lengkap === "" || $username === "" || $password === "" || $konfirmasi_password === "") {
         $pesan = "Nama lengkap, username, password, dan konfirmasi password wajib diisi.";
     } elseif ($password !== $konfirmasi_password) {
         $pesan = "Konfirmasi password tidak sama dengan password.";
-    } elseif (!$setuju) {
-        $pesan = "Anda harus menyetujui syarat dan ketentuan serta kebijakan privasi.";
     } elseif (preg_match('/\A[\p{L} ]+\z/u', $nama_lengkap) !== 1) {
         $pesan = "Nama lengkap hanya boleh berisi huruf dan spasi.";
-    } elseif (preg_match('/\A[A-Za-z0-9]+\z/', $username) !== 1) {
-        $pesan = "Username hanya boleh berisi huruf dan angka.";
+    } elseif (preg_match('/\A[A-Za-z]+\z/', $username) !== 1) {
+        $pesan = "Username hanya boleh berisi huruf.";
+    } elseif (preg_match('/\A(?=.*[A-Za-z])(?=.*[0-9])[A-Za-z0-9]+\z/', $password) !== 1) {
+        $pesan = "Password harus berisi huruf dan angka, tanpa simbol.";
     } else {
         // Cek apakah username sudah dipakai
         $cek = mysqli_prepare($koneksi, "SELECT id_user FROM users WHERE username = ?");
@@ -149,15 +148,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <div class="input-box">
                     <i class="fas fa-user"></i>
                     <input type="text" id="username" name="username" placeholder="Masukkan username"
-                        pattern="[A-Za-z0-9]+" title="Username hanya boleh berisi huruf dan angka" required>
+                        pattern="[A-Za-z]+" title="Username hanya boleh berisi huruf saja" required>
                 </div>
-                <div class="error-message" id="usernameError">Username hanya boleh berisi huruf dan angka</div>
+                <div class="error-message" id="usernameError">Username hanya boleh berisi huruf saja</div>
             </div>
             <div class="form-group">
                 <label for="email">Password</label>
                 <div class="input-box">
                     <i class="fas fa-lock"></i>
-                    <input type="password" id="password" name="password" placeholder="Masukkan Password" required>
+                    <input type="password" id="password" name="password" placeholder="Masukkan Password"
+                        pattern="(?=.*[A-Za-z])(?=.*[0-9])[A-Za-z0-9]+"
+                        title="Password harus berisi huruf dan angka, tanpa simbol" required>
                     <i class="fas fa-eye toggle-password" id="togglePassword"></i>
                 </div>
                 <div class="error-message" id="passwordError">Password tidak boleh kosong</div>
@@ -172,7 +173,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 </div>
                 <div class="error-message" id="confirmPasswordError">password tidak valid</div>
             </div>
-            <!---syarat dan ketentuan--->
             <div class="terms-group">
                 <button type="submit" class="btn-daftar" id="registerButton">Daftar</button>
                 <div class="d-flex align-items-center my-3">

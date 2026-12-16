@@ -25,8 +25,9 @@ if (toggleConfirmPassword && confirmPassword) {
 const registrationForm = document.querySelector('#registrationForm');
 const nameInput = document.querySelector('#name');
 const usernameInput = document.querySelector('#username');
+const registrationPasswordInput = document.querySelector('#password');
 
-if (registrationForm && nameInput && usernameInput) {
+if (registrationForm && nameInput && usernameInput && registrationPasswordInput) {
   const validateName = () => {
     const name = nameInput.value.trim();
     nameInput.setCustomValidity(
@@ -36,6 +37,29 @@ if (registrationForm && nameInput && usernameInput) {
     );
   };
 
+  const validatePassword = () => {
+    registrationPasswordInput.setCustomValidity(
+      registrationPasswordInput.value &&
+      !/^(?=.*[A-Za-z])(?=.*[0-9])[A-Za-z0-9]+$/.test(registrationPasswordInput.value)
+        ? 'Password harus berisi huruf dan angka, tanpa simbol.'
+        : ''
+    );
+  };
+
+  const validateUsername = () => {
+    usernameInput.setCustomValidity(
+      usernameInput.value && !/^[A-Za-z]+$/.test(usernameInput.value)
+        ? 'Username hanya boleh berisi huruf.'
+        : ''
+    );
+  };
+
   nameInput.addEventListener('input', validateName);
-  registrationForm.addEventListener('submit', validateName);
+  usernameInput.addEventListener('input', validateUsername);
+  registrationPasswordInput.addEventListener('input', validatePassword);
+  registrationForm.addEventListener('submit', () => {
+    validateName();
+    validateUsername();
+    validatePassword();
+  });
 }

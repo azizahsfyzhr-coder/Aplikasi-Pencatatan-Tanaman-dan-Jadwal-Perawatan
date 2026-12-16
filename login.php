@@ -9,8 +9,8 @@ if (isset($_POST['login'])) {
     $username_input = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
 
-    if (preg_match('/\A[A-Za-z0-9]+\z/', $username_input) !== 1) {
-        $error = "Username hanya boleh berisi huruf dan angka.";
+    if (preg_match('/\A[A-Za-z]+\z/', $username_input) !== 1) {
+        $error = "Username hanya boleh berisi huruf.";
     } else {
         $username = mysqli_real_escape_string($koneksi, $username_input);
 
@@ -129,8 +129,8 @@ if (isset($_POST['login'])) {
                         id="username"
                         name="username"
                         placeholder="Masukkan Username"
-                        pattern="[A-Za-z0-9]+"
-                        title="Username hanya boleh berisi huruf dan angka"
+                        pattern="[A-Za-z]+"
+                        title="Username hanya boleh berisi huruf saja"
                         required
                     >
                 </div>
