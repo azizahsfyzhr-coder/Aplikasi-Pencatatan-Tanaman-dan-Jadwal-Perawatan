@@ -91,6 +91,7 @@ $result_jenis_perawatan = mysqli_query($koneksi, "SELECT * FROM jenis_perawatan 
 
     <!-- CSS -->
     <link rel="stylesheet" href="css/perawatan.style.css">
+    <link rel="stylesheet" href="css/global_search.css">
 </head>
 <body>
 
@@ -333,6 +334,7 @@ $result_jenis_perawatan = mysqli_query($koneksi, "SELECT * FROM jenis_perawatan 
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/perawatan.js"></script>
+    <script src="js/global_search.js"></script>
     <?php include 'modal_logout.php'; ?>
 
 </body>

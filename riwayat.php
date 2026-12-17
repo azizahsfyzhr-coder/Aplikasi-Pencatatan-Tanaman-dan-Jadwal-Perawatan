@@ -29,6 +29,7 @@ $hasil = mysqli_query($koneksi, $sql);
     <title>Riwayat</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/global_search.css">
     <style>
         body {
             background-color: #f8f9fa;
@@ -214,6 +215,7 @@ $hasil = mysqli_query($koneksi, $sql);
     <!-- Memuat Bootstrap, filter Riwayat, dan modal logout. -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/riwayat.js"></script>
+    <script src="js/global_search.js"></script>
     <?php include 'modal_logout.php'; ?>
 </body>
 

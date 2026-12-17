@@ -71,6 +71,7 @@ $result_laporan = mysqli_query($koneksi, $query_laporan);
      <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="css/laporan.css">
+    <link rel="stylesheet" href="css/global_search.css">
 </head>
 
 <body>
@@ -365,6 +366,7 @@ $result_laporan = mysqli_query($koneksi, $query_laporan);
    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="js/laporan.js"></script>
+    <script src="js/global_search.js"></script>
     <?php include 'modal_logout.php'; ?>
 </body>
 

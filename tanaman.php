@@ -82,6 +82,7 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
     <title>Tanaman</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/global_search.css">
     <style>
         body {
             background-color: #f8f9fa;
@@ -425,11 +426,12 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
 
                         <div class="mb-3">
                             <label class="form-label fw-bold">Kondisi *</label>
-                            <select class="form-select" id="edit-kondisi" name="kondisi">
-                                <option selected>Baru ditanam</option>
-                                <option value="2">Sehat</option>
-                                <option value="3">Sakit/hama</option>
-                                <option value="4">Layu</option>
+                            <select class="form-select" id="edit-kondisi" name="kondisi" required>
+                                <option value="" selected disabled>-- Pilih Kondisi Tanaman --</option>
+                                <option value="Baru ditanam">Baru ditanam</option>
+                                <option value="Sehat">Sehat</option>
+                                <option value="Sakit/hama">Sakit/hama</option>
+                                <option value="Layu">Layu</option>
                             </select>
                         </div>
                         <button type="submit" class="btn btn-primary">Update</button>
@@ -441,6 +443,7 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Script untuk menampilkan modal edit dengan data yang sesuai -->
     <script src="js/tanaman.js"></script>
+    <script src="js/global_search.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const editButtons = document.querySelectorAll('.edit-button');
@@ -452,13 +455,19 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
                     const tanggal = this.getAttribute('data-tanggal');
                     const lokasi = this.getAttribute('data-lokasi');
                     const kondisi = this.getAttribute('data-kondisi');
+                    const labelKondisi = {
+                        '1': 'Baru ditanam',
+                        '2': 'Sehat',
+                        '3': 'Sakit/hama',
+                        '4': 'Layu'
+                    };
 
                     document.getElementById('edit-id').value = id;
                     document.getElementById('edit-id_jenis').value = jenis;
                     document.getElementById('edit-nama').value = nama;
                     document.getElementById('edit-tanggal_mulai').value = tanggal;
                     document.getElementById('edit-lokasi').value = lokasi;
-                    document.getElementById('edit-kondisi').value = kondisi;
+                    document.getElementById('edit-kondisi').value = labelKondisi[kondisi] || kondisi;
                 });
             });
         });
