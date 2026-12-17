@@ -333,10 +333,10 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
 
                 <!-- Isi Form Modal -->
                 <div class="modal-body p-4">
-                    <form action="tambah_tanaman.php" method="POST">
+                    <form id="formTambahTanaman" action="tambah_tanaman.php" method="POST">
                         <div class="mb-3">
                             <label class="form-label fw-bold">Nama Tanaman *</label>
-                            <input type="text" name="nama_tanaman" class="form-control" placeholder="Masukkan Nama Tanaman...">
+                            <input type="text" name="nama_tanaman" class="form-control" placeholder="Masukkan Nama Tanaman..." required>
                         </div>
 
                         <div class="mb-3">
@@ -353,21 +353,22 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
 
                         <div class="mb-3">
                             <label class="form-label fw-bold">Lokasi *</label>
-                            <input type="text" name="lokasi" class="form-control" placeholder="Masukkan Lokasi Tanaman...">
+                            <input type="text" name="lokasi" class="form-control" placeholder="Masukkan Lokasi Tanaman..." required>
                         </div>
 
                         <div class="mb-3">
                             <label class="form-label fw-bold">Tanggal Mulai *</label>
-                            <input type="date" name="tanggal_mulai" class="form-control">
+                            <input type="date" name="tanggal_mulai" class="form-control" value="<?php echo date('Y-m-d'); ?>" required>
                         </div>
 
                         <div class="mb-3">
                             <label class="form-label fw-bold">Kondisi *</label>
-                            <select class="form-select" name="kondisi">
-                                <option selected>Baru ditanam</option>
-                                <option value="2">Sehat</option>
-                                <option value="3">Sakit/hama</option>
-                                <option value="4">Layu</option>
+                            <select class="form-select" name="kondisi" required>
+                                <option value="" selected disabled>-- Pilih Kondisi Tanaman --</option>
+                                <option value="Baru ditanam">Baru ditanam</option>
+                                <option value="Sehat">Sehat</option>
+                                <option value="Sakit/hama">Sakit/hama</option>
+                                <option value="Layu">Layu</option>
                             </select>
                         </div>
 

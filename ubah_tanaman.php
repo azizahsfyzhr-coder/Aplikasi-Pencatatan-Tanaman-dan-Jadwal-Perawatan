@@ -12,6 +12,33 @@ if ($id_tanaman <= 0 || $id_jenis <= 0 || $nama_tanaman === '' || $tanggal_mulai
     exit('Data form tidak lengkap atau tidak valid.');
 }
 
+$stmt_cek = mysqli_prepare(
+    $koneksi,
+    "SELECT 1 FROM tanaman
+     WHERE LOWER(TRIM(nama_tanaman)) = LOWER(TRIM(?))
+       AND id_tanaman <> ?
+     LIMIT 1"
+);
+
+if (!$stmt_cek) {
+    exit('Gagal memeriksa nama tanaman: ' . mysqli_error($koneksi));
+}
+
+mysqli_stmt_bind_param($stmt_cek, 'si', $nama_tanaman, $id_tanaman);
+
+if (!mysqli_stmt_execute($stmt_cek)) {
+    exit('Gagal memeriksa nama tanaman: ' . mysqli_stmt_error($stmt_cek));
+}
+
+mysqli_stmt_store_result($stmt_cek);
+
+if (mysqli_stmt_num_rows($stmt_cek) > 0) {
+    echo "<script>
+    alert('Nama tanaman sudah digunakan. Silakan gunakan nama lain.');
+    window.location.href='tanaman.php';</script>";
+    exit;
+}
+
 $stmt = mysqli_prepare(
     $koneksi,
     'UPDATE tanaman

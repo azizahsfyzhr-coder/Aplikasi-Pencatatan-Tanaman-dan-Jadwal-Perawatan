@@ -53,8 +53,17 @@ function editData(button) {
 // ================================
 // PENCARIAN DAN FILTER TABEL
 // ================================
-function filterData() {
-    const search = document.getElementById("searchInput").value.toLowerCase();
+const searchHeader = document.getElementById("searchHeader");
+const searchInput = document.getElementById("searchInput");
+
+function filterData(event) {
+    if (event && event.target === searchHeader) {
+        searchInput.value = searchHeader.value;
+    } else if (event && event.target === searchInput) {
+        searchHeader.value = searchInput.value;
+    }
+
+    const search = searchInput.value.toLowerCase();
     const jenis = document.getElementById("filterJenis").value;
     const status = document.getElementById("filterStatus").value;
     const rows = document.querySelectorAll("#careTable tr");
@@ -74,7 +83,8 @@ function filterData() {
     });
 }
 
-document.getElementById("searchInput").addEventListener("input", filterData);
+searchHeader.addEventListener("input", filterData);
+searchInput.addEventListener("input", filterData);
 document.getElementById("filterJenis").addEventListener("change", filterData);
 document.getElementById("filterStatus").addEventListener("change", filterData);
 

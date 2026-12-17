@@ -104,7 +104,7 @@ $result_jenis_perawatan = mysqli_query($koneksi, "SELECT * FROM jenis_perawatan 
             </a>
             <div class="input-group search-header">
                 <span class="input-group-text bg-white"><i class="fas fa-search"></i></span>
-                <input type="text" class="form-control" placeholder="Cari tanaman, Perawatan, atau Lainnya...">
+                <input type="text" id="searchHeader" class="form-control" placeholder="Cari tanaman, Perawatan, atau Lainnya...">
             </div>
             <div class="d-flex align-items-center gap-3">
                 <div class="d-flex align-items-center">
