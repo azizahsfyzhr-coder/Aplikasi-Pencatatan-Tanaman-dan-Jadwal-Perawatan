@@ -46,7 +46,7 @@ $hasil = mysqli_query($koneksi, $sql);
         }
 
         .sidebar {
-            width: 165px;
+            width: 190px;
             background-color: #C8E6C9;
             position: sticky;
             top: 0;
@@ -70,6 +70,11 @@ $hasil = mysqli_query($koneksi, $sql);
             width: 100%;
             border-top-left-radius: 20px;
             border-bottom-left-radius: 20px;
+        }
+
+        .sidebar .nav-link-kategori {
+            font-size: 15px;
+            white-space: nowrap;
         }
 
         .card {
@@ -119,6 +124,10 @@ $hasil = mysqli_query($koneksi, $sql);
             <ul class="nav flex-column">
                 <li class="nav-item">
                     <a class="nav-link text-black" href="dashboard.php"><i class="fas fa-home me-2"></i>Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link nav-link-kategori text-black" href="kategori_tanaman.php"><i
+                            class="fas fa-tags me-2"></i>Kategori Tanaman</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link text-black" href="tanaman.php"><i class="fas fa-leaf me-2"></i>Tanaman</a>
@@ -186,7 +195,7 @@ $hasil = mysqli_query($koneksi, $sql);
                             <thead class="table-light text-center">
                                 <tr>
                                     <th scope="col">Tanggal</th>
-                                    <th scope="col">Jenis Tanaman</th>
+                                    <th scope="col">Kategori Tanaman</th>
                                     <th scope="col">Nama Tanaman</th>
                                     <th scope="col">Lokasi</th>
                                     <th scope="col">Jenis Perawatan</th>

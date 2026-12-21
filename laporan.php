@@ -116,6 +116,11 @@ $result_laporan = mysqli_query($koneksi, $query_laporan);
                     </a>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link nav-link-kategori text-black" href="kategori_tanaman.php">
+                        <i class="fas fa-tags me-2"></i>Kategori Tanaman
+                    </a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link text-black" href="tanaman.php">
                         <i class="fas fa-leaf me-2"></i>Tanaman
                     </a>
@@ -266,7 +271,7 @@ $result_laporan = mysqli_query($koneksi, $query_laporan);
                             <thead>
                                 <tr>
                                     <th>Tanggal</th>
-                                    <th>Jenis<br>Tanaman</th>
+                                    <th>Kategori<br>Tanaman</th>
                                     <th>Nama<br>Tanaman</th>
                                     <th>Jenis Perawatan</th>
                                     <th>Keterangan</th>

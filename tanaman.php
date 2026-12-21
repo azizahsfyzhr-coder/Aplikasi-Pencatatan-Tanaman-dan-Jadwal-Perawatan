@@ -99,7 +99,7 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
         }
 
         .sidebar {
-            width: 165px;
+            width: 190px;
             background-color: #C8E6C9;
             position: sticky;
             top: 0;
@@ -123,6 +123,11 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
             width: 100%;
             border-top-left-radius: 20px;
             border-bottom-left-radius: 20px;
+        }
+
+        .sidebar .nav-link-kategori {
+            font-size: 15px;
+            white-space: nowrap;
         }
 
         .card {
@@ -176,6 +181,10 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
                     <a class="nav-link text-black" href="dashboard.php"><i class="fas fa-home me-2"></i>Dashboard</a>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link nav-link-kategori text-black" href="kategori_tanaman.php"><i
+                            class="fas fa-tags me-2"></i>Kategori Tanaman</a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link text-black active" href="tanaman.php"><i
                             class="fas fa-leaf me-2"></i>Tanaman</a>
                 </li>
@@ -225,7 +234,7 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
                         </div>
                         <!-- Filter Jenis Tanaman dan Lokasi -->
                         <div class="d-flex align-items-center gap-2">
-                            <label class="mb-0 text-nowrap">Jenis Tanaman</label>
+                            <label class="mb-0 text-nowrap">Kategori Tanaman</label>
                             <select id="filterJenisTanaman" name="jenis" class="form-select" style="width: 110px;">
                                 <option value="semua" selected>Semua</option>
                                 <?php foreach ($daftar_jenis as $j): ?>
@@ -269,7 +278,7 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
                                 <thead class="table-light text-center">
                                     <tr>
                                         <th scope="col">NO</th>
-                                        <th scope="col">Jenis Tanaman</th>
+                                        <th scope="col">Kategori Tanaman</th>
                                         <th scope="col">Nama Tanaman</th>
                                         <th scope="col">Tanggal Mulai</th>
                                         <th scope="col">Lokasi</th>
@@ -341,9 +350,9 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label fw-bold">Jenis Tanaman *</label>
+                            <label class="form-label fw-bold">Kategori Tanaman *</label>
                             <select class="form-select" name="id_jenis" required>
-                                <option value="" selected disabled>-- Pilih Jenis Tanaman --</option>
+                                <option value="" selected disabled>-- Pilih Kategori Tanaman --</option>
                                 <?php foreach ($daftar_jenis as $jenis): ?>
                                     <option value="<?php echo htmlspecialchars((string)$jenis['id_jenis'], ENT_QUOTES, 'UTF-8'); ?>">
                                         <?php echo htmlspecialchars($jenis['nama_jenis']); ?>
@@ -403,9 +412,9 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label fw-bold">Jenis Tanaman</label>
+                            <label class="form-label fw-bold">Kategori Tanaman</label>
                             <select class="form-select" id="edit-id_jenis" name="id_jenis" required>
-                                <option value="" selected disabled>-- Pilih Jenis Tanaman --</option>
+                                <option value="" selected disabled>-- Pilih Kategori Tanaman --</option>
                                 <?php foreach ($daftar_jenis as $jenis): ?>
                                     <option value="<?php echo htmlspecialchars((string)$jenis['id_jenis'], ENT_QUOTES, 'UTF-8'); ?>">
                                         <?php echo htmlspecialchars($jenis['nama_jenis']); ?>

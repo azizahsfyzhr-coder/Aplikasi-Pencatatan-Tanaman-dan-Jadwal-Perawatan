@@ -71,8 +71,8 @@ body {
 ========================= */
 
 .sidebar {
-    width: 165px;
-    min-width: 165px;
+    width: 190px;
+    min-width: 190px;
     background-color: #C8E6C9;
     position: sticky;
     top: 0;
@@ -90,6 +90,11 @@ body {
     text-decoration: none;
     border-top-left-radius: 20px;
     border-bottom-left-radius: 20px;
+}
+
+.sidebar .nav-link-kategori {
+    font-size: 15px;
+    white-space: nowrap;
 }
 
 /* MENU AKTIF */
@@ -371,8 +376,8 @@ body {
     }
 
     .sidebar {
-        width: 165px;
-        min-width: 165px;
+        width: 190px;
+        min-width: 190px;
     }
 
 }

@@ -120,6 +120,7 @@ $result_jenis_perawatan = mysqli_query($koneksi, "SELECT * FROM jenis_perawatan 
         <div class="sidebar p-3">
             <ul class="nav flex-column">
                 <li class="nav-item"><a class="nav-link text-black" href="dashboard.php"><i class="fas fa-home me-2"></i>Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link nav-link-kategori text-black" href="kategori_tanaman.php"><i class="fas fa-tags me-2"></i>Kategori Tanaman</a></li>
                 <li class="nav-item"><a class="nav-link text-black" href="tanaman.php"><i class="fas fa-leaf me-2"></i>Tanaman</a></li>
                 <li class="nav-item"><a class="nav-link text-black active" href="perawatan.php"><i class="fas fa-calendar-alt me-2"></i>Perawatan</a></li>
                 <li class="nav-item"><a class="nav-link text-black" href="riwayat.php"><i class="fas fa-chart-bar me-2"></i>Riwayat</a></li>
@@ -200,7 +201,7 @@ $result_jenis_perawatan = mysqli_query($koneksi, "SELECT * FROM jenis_perawatan 
                             <thead>
                                 <tr>
                                     <th>Tanggal</th>
-                                    <th>Jenis<br>Tanaman</th>
+                                    <th>Kategori<br>Tanaman</th>
                                     <th>Nama<br>Tanaman</th>
                                     <th>Jenis Perawatan</th>
                                     <th>Keterangan</th>
