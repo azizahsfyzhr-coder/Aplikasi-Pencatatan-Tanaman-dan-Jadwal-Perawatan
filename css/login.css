@@ -35,7 +35,7 @@ body {
 .header-title {
     display: flex;
     flex-direction: column;
-    font-size: 12px;
+    font-size: 16px;
     line-height: 1.2;
 }
 
@@ -82,7 +82,7 @@ body {
 /* JUDUL */
 
 .login-card h3 {
-    font-size: 19px;
+    font-size: 22px;
     line-height: 1.2;
     margin-bottom: 20px;
 }
@@ -240,7 +240,7 @@ form {
     }
 
     .login-card h3 {
-        font-size: 16px;
+        font-size: 20px;
     }
 
     .login-card h1 {

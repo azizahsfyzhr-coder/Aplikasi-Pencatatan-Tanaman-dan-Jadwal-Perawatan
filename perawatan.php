@@ -82,7 +82,7 @@ $result_jenis_perawatan = mysqli_query($koneksi, "SELECT * FROM jenis_perawatan 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perawatan - PlantCare</title>
+    <title>Perawatan - Plantify</title>
      <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -101,7 +101,7 @@ $result_jenis_perawatan = mysqli_query($koneksi, "SELECT * FROM jenis_perawatan 
                 <img src="logo.png" alt="Logo">
             </div>
             <a class="navbar-brand text-black" href="#">
-                <b>Aplikasi Pencatatan Tanaman dan<br>Jadwal Perawatan</b>
+                <b>Plantify</b>
             </a>
             <div class="input-group search-header">
                 <span class="input-group-text bg-white"><i class="fas fa-search"></i></span>

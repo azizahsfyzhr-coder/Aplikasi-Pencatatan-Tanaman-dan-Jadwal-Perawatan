@@ -41,7 +41,7 @@ if (isset($_POST['login'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - PlantCare</title>
+    <title>Login - Plantify</title>
 
     <link rel="stylesheet" href="css/login.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -93,8 +93,7 @@ if (isset($_POST['login'])) {
     <img src="logo.png" alt="Logo" class="header-logo">
 
     <div class="header-title">
-        <b>Aplikasi Pencatatan Tanaman dan</b>
-        <b>Jadwal Perawatan</b>
+        <b>Plantify</b>
     </div>
 </header>
 
@@ -102,12 +101,9 @@ if (isset($_POST['login'])) {
 
     <div class="login-card">
 
-        <img src="logo.png" alt="Logo PlantCare" class="main-logo">
+        <img src="logo.png" alt="Logo Plantify" class="main-logo">
 
-        <h3>
-            Aplikasi Pencatatan Tanaman dan Jadwal<br>
-            Perawatan
-        </h3>
+        <h3>Plantify</h3>
 
         <h1>LOGIN</h1>
 

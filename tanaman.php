@@ -79,7 +79,7 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tanaman</title>
+    <title>Tanaman - Plantify</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="css/global_search.css">
@@ -149,9 +149,7 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
                 <img src="logo.png" alt="Logo">
             </div>
             <a class="navbar-brand text-black" href="#">
-                <b style="max-width: 250px; display: inline-block; line-height: 1.2; font-size: 12px;">Aplikasi
-                    Pencatatan Tanaman dan
-                    <br> Jadwal Perawatan</b></a>
+                <b style="max-width: 250px; display: inline-block; line-height: 1.2; font-size: 16px;">Plantify</b></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
                 aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
