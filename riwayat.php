@@ -131,6 +131,8 @@ $hasil = mysqli_query($koneksi, $sql);
                     <a class="nav-link text-black" href="tanaman.php"><i class="fas fa-leaf me-2"></i>Tanaman</a>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link text-black" href="jenis_perawatan.php"><i class="fas fa-sliders-h me-2"></i>Jenis Perawatan</a>
+                <li class="nav-item">
                     <a class="nav-link text-black" href="perawatan.php"><i class="fas fa-calendar-alt me-2"></i>
                         Perawatan</a>
                 </li>

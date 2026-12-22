@@ -122,6 +122,7 @@ $result_jenis_perawatan = mysqli_query($koneksi, "SELECT * FROM jenis_perawatan 
                 <li class="nav-item"><a class="nav-link text-black" href="dashboard.php"><i class="fas fa-home me-2"></i>Dashboard</a></li>
                 <li class="nav-item"><a class="nav-link nav-link-kategori text-black" href="kategori_tanaman.php"><i class="fas fa-tags me-2"></i>Kategori Tanaman</a></li>
                 <li class="nav-item"><a class="nav-link text-black" href="tanaman.php"><i class="fas fa-leaf me-2"></i>Tanaman</a></li>
+                <li class="nav-item"><a class="nav-link text-black" href="jenis_perawatan.php"><i class="fas fa-sliders-h me-2"></i>Jenis Perawatan</a></li>
                 <li class="nav-item"><a class="nav-link text-black active" href="perawatan.php"><i class="fas fa-calendar-alt me-2"></i>Perawatan</a></li>
                 <li class="nav-item"><a class="nav-link text-black" href="riwayat.php"><i class="fas fa-chart-bar me-2"></i>Riwayat</a></li>
                 <li class="nav-item"><a class="nav-link text-black" href="laporan.php"><i class="fas fa-cog me-2"></i>Laporan</a></li>
@@ -174,11 +175,14 @@ $result_jenis_perawatan = mysqli_query($koneksi, "SELECT * FROM jenis_perawatan 
                             <input type="text" id="searchInput" class="form-control form-control-sm" placeholder="⌕ Cari catatan perawatan...">
                         </div>
                         <div class="col-md-3">
-                            <select id="filterJenis" class="form-select form-select-sm">
-                                <option value="">Semua Jenis Perawatan</option>
-                                <option value="Penyiraman">Penyiraman</option>
-                                <option value="Pemupukan">Pemupukan</option>
-                                <option value="Pemangkasan">Pemangkasan</option>
+                           <select id="filterJenis" class="form-select form-select-sm">
+                             <option value="">Semua Jenis Perawatan</option>
+                                 <?php while ($jp_filter = mysqli_fetch_assoc($result_jenis_perawatan)) : ?>
+                             <option value="<?= htmlspecialchars($jp_filter['nama_perawatan']); ?>">
+                                <?= htmlspecialchars($jp_filter['nama_perawatan']); ?>
+                            </option>
+                                 <?php endwhile; ?>
+                                   <?php mysqli_data_seek($result_jenis_perawatan, 0); ?>
                             </select>
                         </div>
                         <div class="col-md-2">
