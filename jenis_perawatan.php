@@ -131,7 +131,7 @@ $hasil = mysqli_query($koneksi, $sql);
         }
 
         .sidebar .nav-item.sidebar-gap {
-            margin-bottom: 8px;
+            margin-bottom: 0;
         }
 
         .modal-header-hijau {
@@ -139,7 +139,57 @@ $hasil = mysqli_query($koneksi, $sql);
             color: #1b3b1b;
             border-bottom: none;
         }
+
+        @media (max-width: 992px) {
+            .navbar .container-fluid {
+                flex-wrap: wrap;
+            }
+
+            .navbar .input-group,
+            .navbar .global-search-container {
+                order: 4;
+                flex: 0 0 100% !important;
+                width: 100% !important;
+                margin: 0 !important;
+            }
+
+            .d-flex.min-vh-100 {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100% !important;
+                min-width: 100% !important;
+                height: auto !important;
+                position: relative !important;
+                top: auto !important;
+                overflow: visible !important;
+            }
+
+            .sidebar .nav.flex-column {
+                flex-direction: row !important;
+                flex-wrap: nowrap;
+                gap: 4px;
+                overflow-x: auto;
+            }
+
+            .sidebar .nav-item,
+            .sidebar .nav-item.sidebar-gap {
+                flex: 0 0 auto;
+                margin: 0 !important;
+            }
+
+            .sidebar .nav-link,
+            .sidebar .nav-link.active {
+                width: auto !important;
+                margin: 0 !important;
+                padding: 8px 10px !important;
+                border-radius: 8px !important;
+                white-space: nowrap;
+            }
+        }
     </style>
+    <link rel="stylesheet" href="css/responsive.css?v=3">
 </head>
 
 <body>
@@ -270,16 +320,18 @@ $hasil = mysqli_query($koneksi, $sql);
                                             <td class="fw-semibold"><?= htmlspecialchars($row['nama_perawatan']); ?></td>
                                             <td>Setiap <?= htmlspecialchars($row['interval_hari']); ?> hari</td>
                                             <td>
-                                                <button type="button" class="btn btn-sm btn-outline-dark me-1"
+                                                <button type="button" class="action-btn edit"
                                                     data-bs-toggle="modal"
                                                     data-bs-target="#modalEditJenis<?= $row['id_perawatan']; ?>"
-                                                    title="Edit">
-                                                    <i class="fas fa-pen"></i>
+                                                    title="Edit jenis perawatan"
+                                                    aria-label="Edit jenis perawatan">
+                                                    <i class="fas fa-edit"></i>
                                                 </button>
-                                                <button type="button" class="btn btn-sm btn-outline-danger"
+                                                <button type="button" class="action-btn delete"
                                                     data-bs-toggle="modal"
                                                     data-bs-target="#modalHapusJenis<?= $row['id_perawatan']; ?>"
-                                                    title="Hapus">
+                                                    title="Hapus jenis perawatan"
+                                                    aria-label="Hapus jenis perawatan">
                                                     <i class="fas fa-trash"></i>
                                                 </button>
                                             </td>
@@ -384,12 +436,27 @@ $hasil = mysqli_query($koneksi, $sql);
    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         document.getElementById('searchJenis').addEventListener('keyup', function () {
-            const filter = this.value.toLowerCase();
-            const rows = document.querySelectorAll('#tabelJenisPerawatan tbody tr');
+            const filter = this.value.toLowerCase().trim();
+            const tbody = document.querySelector('#tabelJenisPerawatan tbody');
+            const rows = Array.from(tbody.querySelectorAll('tr:not(.empty-search-row)'));
+            let visibleCount = 0;
+
             rows.forEach(row => {
                 const text = row.textContent.toLowerCase();
-                row.style.display = text.includes(filter) ? '' : 'none';
+                const isVisible = text.includes(filter);
+                row.style.display = isVisible ? '' : 'none';
+                if (isVisible) visibleCount++;
             });
+
+            let emptySearchRow = tbody.querySelector('tr.empty-search-row');
+            if (!emptySearchRow) {
+                emptySearchRow = document.createElement('tr');
+                emptySearchRow.className = 'empty-search-row';
+                emptySearchRow.innerHTML = '<td colspan="4" class="text-muted py-3">Data tidak ditemukan</td>';
+                tbody.appendChild(emptySearchRow);
+            }
+
+            emptySearchRow.style.display = visibleCount === 0 && rows.length > 0 ? '' : 'none';
         });
     </script>
     <script src="js/global_search.js"></script>

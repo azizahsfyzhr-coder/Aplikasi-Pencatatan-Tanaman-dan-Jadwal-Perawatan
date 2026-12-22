@@ -139,6 +139,7 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
             flex-shrink: 0;
         }
     </style>
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
 
 <body>

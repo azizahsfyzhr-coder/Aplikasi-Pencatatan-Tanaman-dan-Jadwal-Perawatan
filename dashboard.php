@@ -19,7 +19,7 @@ $result = mysqli_query(
     $koneksi,
     "SELECT COUNT(*) AS total_butuh_perhatian
      FROM tanaman
-     WHERE kondisi IN ('3', '4')"
+     WHERE kondisi IN ('3', '4', 'Sakit/hama', 'Layu')"
 );
 if ($row = mysqli_fetch_assoc($result)) {
     $total_tanaman_butuh_perhatian = $row['total_butuh_perhatian'];
@@ -29,7 +29,7 @@ $result = mysqli_query(
     $koneksi,
     "SELECT COUNT(*) AS total_butuh_perhatian_baru
      FROM tanaman
-     WHERE kondisi IN ('3', '4')
+     WHERE kondisi IN ('3', '4', 'Sakit/hama', 'Layu')
        AND tanggal_mulai >= DATE_SUB(CURDATE(), INTERVAL WEEKDAY(CURDATE()) DAY)
        AND tanggal_mulai <= CURDATE()"
 );
@@ -155,6 +155,7 @@ $hasil = mysqli_query($koneksi, $sql);
             margin-top: 10px;
         }
     </style>
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
 
 <body>

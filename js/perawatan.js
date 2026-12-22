@@ -63,14 +63,15 @@ function filterData(event) {
         searchHeader.value = searchInput.value;
     }
 
-    const search = searchInput.value.toLowerCase();
+    const search = searchInput.value.toLowerCase().trim();
     const jenis = document.getElementById("filterJenis").value;
     const status = document.getElementById("filterStatus").value;
-    const rows = document.querySelectorAll("#careTable tr");
+    const tbody = document.getElementById("careTable");
+    const rows = Array.from(tbody.querySelectorAll("tr:not(.empty-search-row)"))
+        .filter(row => row.id !== "emptyRow");
+    let visibleCount = 0;
 
     rows.forEach(row => {
-        if (row.id === "emptyRow") return;
-
         const text = row.textContent.toLowerCase();
         const jenisRow = row.cells[3].textContent.trim();
         const statusRow = row.cells[5].textContent.trim();
@@ -79,8 +80,20 @@ function filterData(event) {
         const cocokJenis = jenis === "" || jenisRow === jenis;
         const cocokStatus = status === "" || statusRow === status;
 
-        row.style.display = (cocokSearch && cocokJenis && cocokStatus) ? "" : "none";
+        const isVisible = cocokSearch && cocokJenis && cocokStatus;
+        row.style.display = isVisible ? "" : "none";
+        if (isVisible) visibleCount++;
     });
+
+    let emptySearchRow = tbody.querySelector("tr.empty-search-row");
+    if (!emptySearchRow) {
+        emptySearchRow = document.createElement("tr");
+        emptySearchRow.className = "empty-search-row";
+        emptySearchRow.innerHTML = '<td colspan="7" class="text-muted py-3">Data tidak ditemukan</td>';
+        tbody.appendChild(emptySearchRow);
+    }
+
+    emptySearchRow.style.display = visibleCount === 0 && rows.length > 0 ? "" : "none";
 }
 
 searchHeader.addEventListener("input", filterData);

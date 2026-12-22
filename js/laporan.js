@@ -14,12 +14,13 @@ function konversiTanggal(tanggal) {
 }
 
 function filterLaporan() {
-    const rows = document.querySelectorAll("#reportTable tr");
+    const tbody = document.getElementById("reportTable");
+    const rows = Array.from(tbody.querySelectorAll("tr:not(.empty-search-row)"))
+        .filter(row => row.id !== "emptyReportRow");
     const keyword = searchLaporan ? searchLaporan.value.toLowerCase().trim() : "";
+    let visibleCount = 0;
 
     rows.forEach(row => {
-        if (row.id === "emptyReportRow") return;
-
         const tanggal = konversiTanggal(row.cells.item(0).textContent.trim());
         const tanaman = row.cells.item(1).textContent.trim();
         const perawatan = row.cells.item(3).textContent.trim();
@@ -33,15 +34,29 @@ function filterLaporan() {
                              (!tanggalAkhir.value || tanggal <= tanggalAkhir.value);
         const cocokSearch = !keyword || textBaris.includes(keyword);
 
-        row.style.display = (cocokTanaman && cocokLokasi && cocokPerawatan && cocokTanggal && cocokSearch) ? "" : "none";
+        const isVisible = cocokTanaman && cocokLokasi && cocokPerawatan && cocokTanggal && cocokSearch;
+        row.style.display = isVisible ? "" : "none";
+        if (isVisible) visibleCount++;
     });
+
+    let emptySearchRow = tbody.querySelector("tr.empty-search-row");
+    if (!emptySearchRow) {
+        emptySearchRow = document.createElement("tr");
+        emptySearchRow.className = "empty-search-row";
+        emptySearchRow.innerHTML = '<td colspan="7" class="text-muted py-3">Data tidak ditemukan</td>';
+        tbody.appendChild(emptySearchRow);
+    }
+
+    emptySearchRow.style.display = visibleCount === 0 && rows.length > 0 ? "" : "none";
 
     updateRingkasanDanGrafik();
 }
 
 function updateRingkasanDanGrafik() {
     const rows = Array.from(document.querySelectorAll("#reportTable tr")).filter(
-        row => row.id !== "emptyReportRow" && row.style.display !== "none"
+        row => row.id !== "emptyReportRow" &&
+            !row.classList.contains("empty-search-row") &&
+            row.style.display !== "none"
     );
 
     let selesai = 0;

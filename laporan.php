@@ -72,6 +72,7 @@ $result_laporan = mysqli_query($koneksi, $query_laporan);
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="css/laporan.css">
     <link rel="stylesheet" href="css/global_search.css">
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
 
 <body>
@@ -308,16 +309,20 @@ $result_laporan = mysqli_query($koneksi, $query_laporan);
                                                     <?= $statusSimbol; ?> <?= htmlspecialchars($status); ?>
                                                 </span>
                                             </td>
-                                            <td>
+                                            <td class="aksi-column">
                                                 <button type="button" class="action-btn edit"
+                                                    title="Edit laporan"
+                                                    aria-label="Edit laporan"
                                                     data-id="<?= $row['id_catatan']; ?>"
                                                     data-keterangan="<?= htmlspecialchars($row['keterangan']); ?>"
                                                     data-status="<?= htmlspecialchars($status); ?>"
                                                     onclick="editData(this)">
-                                                    <i class="fas fa-pen"></i>
+                                                    <i class="fas fa-edit"></i>
                                                 </button>
                                                 <a href="laporan.php?hapus=<?= $row['id_catatan']; ?>"
-                                                    class="action-btn delete text-decoration-none d-inline-block"
+                                                    class="action-btn delete text-decoration-none"
+                                                    title="Hapus laporan"
+                                                    aria-label="Hapus laporan"
                                                     onclick="return confirm('Apakah Anda yakin ingin menghapus data laporan ini?')">
                                                     <i class="fas fa-trash"></i>
                                                 </a>

@@ -1,4 +1,5 @@
 <?php
+session_start();
 require_once "koneksi.php";
 
 $pesan = "";
@@ -38,8 +39,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             mysqli_stmt_bind_param($stmt, "sss", $nama_lengkap, $username, $password_hash);
 
             if (mysqli_stmt_execute($stmt)) {
-                $pesan = "Registrasi berhasil! Akun sudah tersimpan di database.";
-                $tipe_pesan = "success";
+                $_SESSION['registration_success'] = true;
+                header("Location: login.php");
+                exit;
             } else {
                 $pesan = "Gagal menyimpan akun: " . mysqli_error($koneksi);
             }
@@ -100,6 +102,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
       
     </style>
+    <link rel="stylesheet" href="css/responsive.css">
 
 
 </head>

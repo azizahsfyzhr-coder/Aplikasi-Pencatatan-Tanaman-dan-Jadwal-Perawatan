@@ -92,6 +92,7 @@ $result_jenis_perawatan = mysqli_query($koneksi, "SELECT * FROM jenis_perawatan 
     <!-- CSS -->
     <link rel="stylesheet" href="css/perawatan.style.css">
     <link rel="stylesheet" href="css/global_search.css">
+    <link rel="stylesheet" href="css/responsive.css?v=3">
 </head>
 <body>
 
@@ -243,6 +244,8 @@ $result_jenis_perawatan = mysqli_query($koneksi, "SELECT * FROM jenis_perawatan 
                                             </td>
                                             <td>
                                                 <button type="button" class="action-btn edit"
+                                                    title="Edit perawatan"
+                                                    aria-label="Edit perawatan"
                                                     data-id="<?= $row['id_catatan']; ?>"
                                                     data-tanaman="<?= $row['id_tanaman']; ?>"
                                                     data-jenis="<?= htmlspecialchars($row['nama_jenis'] ?? ''); ?>"
@@ -251,11 +254,13 @@ $result_jenis_perawatan = mysqli_query($koneksi, "SELECT * FROM jenis_perawatan 
                                                     data-keterangan="<?= htmlspecialchars($row['keterangan']); ?>"
                                                     data-status="<?= htmlspecialchars($status); ?>"
                                                     onclick="editData(this)">
-                                                    <i class="fas fa-pen"></i>
+                                                    <i class="fas fa-edit"></i>
                                                 </button>
 
                                                 <a href="perawatan.php?hapus=<?= $row['id_catatan']; ?>"
                                                     class="action-btn delete"
+                                                    title="Hapus perawatan"
+                                                    aria-label="Hapus perawatan"
                                                     onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')">
                                                     <i class="fas fa-trash"></i>
                                                 </a>

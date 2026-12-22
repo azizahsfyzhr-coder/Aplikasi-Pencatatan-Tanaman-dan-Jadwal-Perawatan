@@ -4,6 +4,12 @@ include 'koneksi.php';
 
 
 $error = "";
+$success = "";
+
+if (!empty($_SESSION['registration_success'])) {
+    $success = "Registrasi berhasil! Silakan login dengan akun baru Anda.";
+    unset($_SESSION['registration_success']);
+}
 
 if (isset($_POST['login'])) {
     $username_input = trim($_POST['username'] ?? '');
@@ -86,6 +92,7 @@ if (isset($_POST['login'])) {
 
       
     </style>
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 
@@ -155,6 +162,12 @@ if (isset($_POST['login'])) {
             <?php if ($error != "") : ?>
                 <p id="errorMessage" style="color: #dc2626; font-size: 13px; margin-bottom: 10px; font-weight: 600;">
                     <?= $error; ?>
+                </p>
+            <?php endif; ?>
+
+            <?php if ($success != "") : ?>
+                <p id="successMessage" style="color: #16a34a; font-size: 13px; margin-bottom: 10px; font-weight: 600;">
+                    <?= $success; ?>
                 </p>
             <?php endif; ?>
 

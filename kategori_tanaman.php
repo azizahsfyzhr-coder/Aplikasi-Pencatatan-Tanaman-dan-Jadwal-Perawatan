@@ -154,6 +154,7 @@ if ($query_kategori === false) {
         background-color: #dc3545;
     }
 </style>
+<link rel="stylesheet" href="css/responsive.css">
 
 <body>
     <!---header--->

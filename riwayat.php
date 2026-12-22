@@ -85,6 +85,7 @@ $hasil = mysqli_query($koneksi, $sql);
             margin-top: -10px;
         }
     </style>
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
 
 <body>
