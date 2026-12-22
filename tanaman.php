@@ -180,6 +180,9 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
                             class="fas fa-leaf me-2"></i>Tanaman</a>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link text-black" href="jenis_perawatan.php"><i class="fas fa-sliders-h me-2"></i>Jenis Perawatan</a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link text-black" href="perawatan.php"><i class="fas fa-calendar-alt me-2"></i>
                         Perawatan</a>
                 </li>
