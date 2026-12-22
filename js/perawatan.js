@@ -5,7 +5,7 @@ const modalElement = document.getElementById("careModal");
 const careModal = new bootstrap.Modal(modalElement);
 
 // ================================
-// OTOMATIS ISI JENIS TANAMAN SAAT NAMA TANAMAN DIPILIH
+// OTOMATIS ISI KATEGORI TANAMAN SAAT NAMA TANAMAN DIPILIH
 // ================================
 document.getElementById("namaTanaman").addEventListener("change", function () {
     const selectedOption = this.options[this.selectedIndex];

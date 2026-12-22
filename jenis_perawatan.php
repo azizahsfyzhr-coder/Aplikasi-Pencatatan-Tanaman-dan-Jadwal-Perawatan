@@ -75,7 +75,7 @@ $hasil = mysqli_query($koneksi, $sql);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jenis Perawatan</title>
+    <title>Plantify - Jenis Perawatan</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="css/global_search.css">
@@ -121,6 +121,10 @@ $hasil = mysqli_query($koneksi, $sql);
             border-bottom-left-radius: 20px;
         }
 
+        .sidebar .nav-item.sidebar-gap {
+            margin-bottom: 8px;
+        }
+
         .modal-header-hijau {
             background-color: #d4e8cf;
             color: #1b3b1b;
@@ -137,9 +141,8 @@ $hasil = mysqli_query($koneksi, $sql);
                 <img src="logo.png" alt="Logo">
             </div>
             <a class="navbar-brand text-black" href="#">
-                <b style="max-width: 250px; display: inline-block; line-height: 1.2; font-size: 12px;">Aplikasi
-                    Pencatatan Tanaman dan
-                    <br> Jadwal Perawatan</b>
+                <b style="max-width: 250px; display: inline-block; line-height: 1.2; font-size: 16px;">Plantify
+                </b>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
                 aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -164,16 +167,18 @@ $hasil = mysqli_query($koneksi, $sql);
 
     <!-- Layout Utama -->
     <div class="d-flex min-vh-100">
-        <!-- Sidebar -->
         <div class="sidebar p-3">
             <ul class="nav flex-column">
                 <li class="nav-item">
                     <a class="nav-link text-black" href="dashboard.php"><i class="fas fa-home me-2"></i>Dashboard</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-black" href="tanaman.php"><i class="fas fa-leaf me-2"></i>Tanaman</a>
+                    <a class="nav-link nav-link-kategori text-black" href="kategori_tanaman.php"><i class="fas fa-tags me-2"></i>Kategori Tanaman</a>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link text-black" href="tanaman.php"><i class="fas fa-leaf me-2"></i>Tanaman</a>
+                </li>
+                <li class="nav-item sidebar-gap">
                     <a class="nav-link text-black active" href="jenis_perawatan.php"><i class="fas fa-sliders-h me-2"></i>Jenis Perawatan</a>
                 </li>
                 <li class="nav-item">
@@ -378,6 +383,7 @@ $hasil = mysqli_query($koneksi, $sql);
             });
         });
     </script>
+    <script src="js/global_search.js"></script>
     <link rel="stylesheet" href="css/perawatan.style.css">
     <?php include 'modal_logout.php'; ?>
 </body>

@@ -1,6 +1,8 @@
 <?php
 // Start the session
 session_start();
+header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+header("Pragma: no-cache");
 if (!isset($_SESSION['username'])) {
     header("Location: login.php");
     exit();
@@ -87,9 +89,10 @@ if ($query_kategori === false) {
         background-color: #c5e1a5 !important;
         color: #000 !important;
         font-weight: bold;
-        margin-right: -1rem;
-        width: calc(100% + 1rem);
+        width: 100%;
         box-sizing: border-box;
+        border-radius: 20px;
+        margin: 0;
     }
 
     .sidebar .nav-link {
@@ -99,10 +102,17 @@ if ($query_kategori === false) {
         width: 100%;
         border-top-left-radius: 20px;
         border-bottom-left-radius: 20px;
+        margin-bottom: 4px;
+    }
+
+    .sidebar .nav-link i {
+        width: 24px;
+        text-align: center;
+        flex-shrink: 0;
     }
 
     .sidebar .nav-link-kategori {
-        font-size: 15px;
+        font-size: 16px;
         white-space: nowrap;
     }
 
@@ -195,6 +205,9 @@ if ($query_kategori === false) {
                 <li class="nav-item">
                     <a class="nav-link text-black" href="tanaman.php"><i
                             class="fas fa-leaf me-2"></i>Tanaman</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-black" href="jenis_perawatan.php"><i class="fas fa-sliders-h me-2"></i>Jenis Perawatan</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link text-black" href="perawatan.php"><i class="fas fa-calendar-alt me-2"></i>

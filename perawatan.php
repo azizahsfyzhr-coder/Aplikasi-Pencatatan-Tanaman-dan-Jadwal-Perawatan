@@ -300,7 +300,7 @@ $result_jenis_perawatan = mysqli_query($koneksi, "SELECT * FROM jenis_perawatan 
                             <?php endwhile; ?>
                         </select>
 
-                        <label>Jenis Tanaman</label>
+                        <label>Kategori Tanaman</label>
                         <input type="text" class="form-control mb-3" id="jenisTanaman" readonly placeholder="Otomatis terisi saat pilih tanaman...">
 
                         <label>Jenis Perawatan</label>

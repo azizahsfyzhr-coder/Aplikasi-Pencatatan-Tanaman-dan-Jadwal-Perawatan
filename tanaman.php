@@ -32,11 +32,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["simpan_tanaman"])) {
             $pesan = "Gagal menyimpan: " . mysqli_error($koneksi);
         }
     } else {
-        $pesan = "Pastikan Nama Tanaman, Jenis Tanaman, Lokasi, dan Tanggal Tanam sudah terisi.";
+        $pesan = "Pastikan Nama Tanaman, Kategori Tanaman, Lokasi, dan Tanggal Tanam sudah terisi.";
     }
 }
 
-// Ambil daftar jenis tanaman dari tabel jenis_tanaman
+// Ambil daftar kategori tanaman dari tabel jenis_tanaman
 $daftar_jenis = [];
 $q_jenis = mysqli_query($koneksi, "SELECT id_jenis, nama_jenis FROM jenis_tanaman ORDER BY id_jenis ASC");
 while ($row_jenis = mysqli_fetch_assoc($q_jenis)) {
@@ -48,7 +48,7 @@ $where = [];
 
 $sql_where = count($where) > 0 ? ' WHERE ' . implode(' AND ', $where) : '';
 
-// Ambil daftar jenis tanaman dari tabel jenis_tanaman
+// Ambil daftar kategori tanaman dari tabel jenis_tanaman
 $sql = "SELECT
             t.id_tanaman,
     t.id_jenis,
@@ -200,8 +200,7 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
                     <a class="nav-link text-black" href="laporan.php"><i class="fas fa-cog me-2"></i>Laporan</a>
                 </li>
                 <li class="nav-item">
-                     <a class="nav-link text-black" href="#" onclick="bukaModalLogout(event)"><i class="fas fa-sign-out-alt me-2"></i>Logout</a>
-                </li> 
+                    <a class="nav-link text-black" href="#" onclick="bukaModalLogout(event)"><i class="fas fa-sign-out-alt me-2"></i>Logout</a>
                 </li>
             </ul>
         </div>
@@ -233,7 +232,7 @@ while ($row_lokasi = mysqli_fetch_assoc($q_lokasi)) {
                             <input id="filterNamaTanaman" type="text" class="form-control"
                                 placeholder="Cari Nama Tanaman">
                         </div>
-                        <!-- Filter Jenis Tanaman dan Lokasi -->
+                        <!-- Filter Kategori Tanaman dan Lokasi -->
                         <div class="d-flex align-items-center gap-2">
                             <label class="mb-0 text-nowrap">Kategori Tanaman</label>
                             <select id="filterJenisTanaman" name="jenis" class="form-select" style="width: 110px;">

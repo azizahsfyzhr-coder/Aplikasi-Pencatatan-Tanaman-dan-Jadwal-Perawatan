@@ -127,6 +127,7 @@ $result_laporan = mysqli_query($koneksi, $query_laporan);
                     <a class="nav-link text-black" href="jenis_perawatan.php">
                         <i class="fas fa-sliders-h me-2"></i>Jenis Perawatan
                     </a>
+                </li>
                 <li class="nav-item">
                     <a class="nav-link text-black" href="perawatan.php">
                         <i class="fas fa-calendar-alt me-2"></i>Perawatan
@@ -169,7 +170,7 @@ $result_laporan = mysqli_query($koneksi, $query_laporan);
                     </div>
 
                     <div class="filter-item">
-                        <label>Jenis Tanaman</label>
+                        <label>Kategori Tanaman</label>
                         <select id="filterTanaman" class="form-select form-select-sm">
                             <option value="">Semua</option>
                             <?php while ($jt = mysqli_fetch_assoc($q_jenis_tanaman)) : ?>

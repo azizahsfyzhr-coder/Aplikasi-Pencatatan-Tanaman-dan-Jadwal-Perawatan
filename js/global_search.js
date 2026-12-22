@@ -1,5 +1,5 @@
 const globalSearchInputs = document.querySelectorAll(
-    "#searchDashboard, #searchTanaman, #searchHeader, #searchLaporan"
+    "#searchDashboard, #searchTanaman, #searchGlobal, #searchHeader, #searchLaporan"
 );
 
 globalSearchInputs.forEach((input) => {

@@ -33,7 +33,7 @@ if (searchInput && table) {
     }
 }
 
-// Filter Nama Tanaman, Jenis Tanaman, dan Lokasi secara langsung
+// Filter Nama Tanaman, Kategori Tanaman, dan Lokasi secara langsung
 const searchNama = document.getElementById("filterNamaTanaman");
 const filterJenis = document.getElementById("filterJenisTanaman");
 const filterLokasi = document.getElementById("filterLokasi");
