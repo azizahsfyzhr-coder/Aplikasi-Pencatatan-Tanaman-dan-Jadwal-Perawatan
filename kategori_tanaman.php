@@ -81,7 +81,6 @@ if ($query_kategori === false) {
         top: 0;
         height: 100vh;
         overflow-y: auto;
-        overflow-x: hidden;
         flex-shrink: 0;
     }
 
@@ -89,10 +88,8 @@ if ($query_kategori === false) {
         background-color: #c5e1a5 !important;
         color: #000 !important;
         font-weight: bold;
-        width: 100%;
-        box-sizing: border-box;
-        border-radius: 20px;
-        margin: 0;
+        margin-right: -1rem;
+        width: calc(100% + 1rem);
     }
 
     .sidebar .nav-link {
@@ -102,18 +99,15 @@ if ($query_kategori === false) {
         width: 100%;
         border-top-left-radius: 20px;
         border-bottom-left-radius: 20px;
-        margin-bottom: 4px;
-    }
-
-    .sidebar .nav-link i {
-        width: 24px;
-        text-align: center;
-        flex-shrink: 0;
     }
 
     .sidebar .nav-link-kategori {
-        font-size: 16px;
+        font-size: 15px;
         white-space: nowrap;
+    }
+
+    .sidebar .nav-item.sidebar-gap {
+        margin-bottom: -8px;
     }
 
     .card {
@@ -206,7 +200,7 @@ if ($query_kategori === false) {
                     <a class="nav-link text-black" href="tanaman.php"><i
                             class="fas fa-leaf me-2"></i>Tanaman</a>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item sidebar-gap">
                     <a class="nav-link text-black" href="jenis_perawatan.php"><i class="fas fa-sliders-h me-2"></i>Jenis Perawatan</a>
                 </li>
                 <li class="nav-item">
