@@ -54,11 +54,20 @@ if (isset($_POST['hapus_jenis'])) {
     if ($id_perawatan > 0) {
         $stmt = mysqli_prepare($koneksi, "DELETE FROM jenis_perawatan WHERE id_perawatan = ?");
         mysqli_stmt_bind_param($stmt, "i", $id_perawatan);
-        if (mysqli_stmt_execute($stmt)) {
-            header("Location: jenis_perawatan.php?status=hapus_sukses");
-            exit();
-        } else {
-            $pesan_error = "Gagal menghapus data karena sedang digunakan pada catatan perawatan.";
+        try {
+            if (mysqli_stmt_execute($stmt)) {
+                header("Location: jenis_perawatan.php?status=hapus_sukses");
+                exit();
+            } else {
+                $pesan_error = "Gagal menghapus data karena sedang digunakan pada catatan perawatan.";
+            }
+        } catch (mysqli_sql_exception $e) {
+            if ($e->getCode() === 1451) {
+                $pesan_error = "Gagal menghapus data karena sedang digunakan pada catatan perawatan.";
+            } else {
+                error_log("Gagal menghapus jenis perawatan: " . $e->getMessage());
+                $pesan_error = "Gagal menghapus jenis perawatan.";
+            }
         }
         mysqli_stmt_close($stmt);
     }
